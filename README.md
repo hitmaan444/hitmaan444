@@ -24,8 +24,12 @@ const brantsy = {
   handle:    "hitmaan444",
   role:      "Web Developer & Creative Technologist",
   studio:    "BRANTSY PRODUCTION",
-  building:  ["scroll-driven 3D websites", "AI-generated visuals & video", "landing pages for brands & real estate"],
-  stack:     ["HTML", "CSS", "JavaScript", "Python", "Django"],
+  building:  [
+    "scroll-driven 3D websites",
+    "AI-generated visuals & video",
+    "landing pages for brands"
+  ],
+  stack:     ["HTML", "CSS", "JS", "Python", "Django"],
   location:  "Mars 🪐",
   status:    "shipping something new ⚡"
 };
@@ -56,10 +60,9 @@ const brantsy = {
   </tr>
 </table>
 
-## `> stats --telemetry`
+## `> telemetry --live`
 
 <p align="center">
-  <img height="170" src="https://github-readme-stats.vercel.app/api?username=hitmaan444&show_icons=true&hide_border=true&bg_color=0D0221&title_color=00F0FF&icon_color=FF00E5&text_color=E6E6FF&ring_color=7B2FF7&rank_icon=github" alt="GitHub stats"/>
   <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=hitmaan444&layout=compact&hide_border=true&bg_color=0D0221&title_color=00F0FF&text_color=E6E6FF" alt="Top languages"/>
 </p>
 
@@ -67,9 +70,6 @@ const brantsy = {
   <img src="https://streak-stats.demolab.com?user=hitmaan444&hide_border=true&background=0D0221&ring=FF00E5&fire=00F0FF&currStreakLabel=00F0FF&sideLabels=E6E6FF&currStreakNum=FFFFFF&sideNums=FFFFFF&dates=9A9AC0&stroke=7B2FF7" alt="Streak"/>
 </p>
 
-<p align="center">
-  <img width="100%" src="https://github-readme-activity-graph.vercel.app/graph?username=hitmaan444&bg_color=0D0221&color=00F0FF&line=FF00E5&point=FFFFFF&area=true&area_color=7B2FF7&hide_border=true&title_color=00F0FF" alt="Activity graph"/>
-</p>
 
 ## `> connect --secure`
 
