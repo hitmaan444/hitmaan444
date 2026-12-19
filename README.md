@@ -54,8 +54,8 @@ const brantsy = {
         <img src="https://img.shields.io/badge/Scroll--driven_video-0D0221?style=flat-square&logoColor=00F0FF"/>
         <img src="https://img.shields.io/badge/AI_visuals-0D0221?style=flat-square"/>
       </p>
-      <a href="https://hitmaan444.github.io/developer-companies/"><img src="https://img.shields.io/badge/%E2%96%B6_LIVE_DEMO-00F0FF?style=for-the-badge&labelColor=0D0221"/></a>
-      <a href="https://github.com/hitmaan444/developer-companies"><img src="https://img.shields.io/badge/%7B%7D_SOURCE-FF00E5?style=for-the-badge&labelColor=0D0221"/></a>
+      <a href="https://hitmaan444.github.io/metropol-kavtaradze/"><img src="https://img.shields.io/badge/%E2%96%B6_LIVE_DEMO-00F0FF?style=for-the-badge&labelColor=0D0221"/></a>
+      <a href="https://github.com/hitmaan444/metropol-kavtaradze"><img src="https://img.shields.io/badge/%7B%7D_SOURCE-FF00E5?style=for-the-badge&labelColor=0D0221"/></a>
     </td>
   </tr>
 </table>
