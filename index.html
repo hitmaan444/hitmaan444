@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BRANTSY Studio — Demo websites</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0b0d;color:#f2f0ec;font-family:Archivo,system-ui,sans-serif;min-height:100vh;padding:48px 20px}
+main{max-width:1100px;margin:0 auto}
+h1{font-stretch:125%;font-weight:900;font-size:clamp(36px,6vw,72px);line-height:.95;text-transform:uppercase}
+p.lead{margin-top:16px;max-width:560px;color:#b8b4ad;font-size:17px;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px;margin-top:40px}
+a.c{display:block;padding:26px;border-radius:18px;background:#16161a;border:1px solid #26262c;color:inherit;text-decoration:none;transition:transform .3s,border-color .3s}
+a.c:hover{transform:translateY(-3px);border-color:#e8b48a}
+.c b{display:block;font-stretch:125%;font-weight:800;font-size:22px;text-transform:uppercase}
+.c span{display:block;margin-top:8px;color:#a9a59e;font-size:15px;line-height:1.45}
+.c i{display:inline-block;margin-top:16px;font-style:normal;font-size:13px;color:#e8b48a}
+footer{margin-top:48px;color:#6f6c66;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+</style>
+</head>
+<body>
+<main>
+<h1>BRANTSY<br>Studio demos</h1>
+<p class="lead">Concept websites with scroll-driven motion, built for local businesses. Open one on your phone and scroll.</p>
+<div class="grid">
+ <a class="c" href="gym/"><b>Forge Gym</b><span>Scroll flies the camera down the gym floor, past the membership cards, up to an overhead view.</span><i>Gyms · fitness studios →</i></a>
+ <a class="c" href="barbershop/"><b>Harlow &amp; Sons</b><span>Walk from the street through the doors to the barber's chair, then print the price list from three calculators.</span><i>Barbers · beauty salons →</i></a>
+ <a class="c" href="cafe/"><b>Ember Roasters</b><span>A coffee pour spirals into crema as you scroll, then a carousel of coffee bags.</span><i>Cafes · restaurants →</i></a>
+ <a class="c" href="dental/"><b>Smile Studio</b><span>A clean mosaic layout where one photo runs across every card. Counter splash on load.</span><i>Dental · clinics →</i></a>
+ <a class="c" href="hotel/"><b>Savarra Lodge</b><span>A lodge film that shrinks into a window, line-art scenes and suite cards that fly in.</span><i>Hotels · guesthouses →</i></a>
+</div>
+<footer>Designed by BRANTSY Production · Tbilisi</footer>
+</main>
+</body>
+</html>

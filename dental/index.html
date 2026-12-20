@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smile Studio Tbilisi — Quality dental care</title>
+<link href="https://db.onlinewebfonts.com/c/1cd1e7d71e048159076fd90b39846902?family=Open+Sauce+One" rel="stylesheet">
+<link href="https://db.onlinewebfonts.com/c/42acf9aa4a6dc2f2886a3f682e337ead?family=Open+Sauce+One+Bold" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+html,body{margin:0;padding:0}
+body{font-family:'Open Sauce One',-apple-system,BlinkMacSystemFont,sans-serif;-webkit-font-smoothing:antialiased}
+.mc{background-repeat:no-repeat}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .6s cubic-bezier(.16,1,.3,1),transform .6s cubic-bezier(.16,1,.3,1)}
+.in .rv{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body class="bg-white">
+<div id="splash" class="fixed inset-0 z-[100] bg-white flex items-end justify-start transition-opacity duration-700">
+  <div id="count" class="text-7xl md:text-9xl font-bold tabular-nums p-6 md:p-10 leading-none text-black">0</div>
+</div>
+
+<nav class="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-4 md:px-6 py-2 md:py-3 bg-white/80 backdrop-blur-md">
+  <a href="#" class="flex flex-col">
+    <span class="text-xl md:text-2xl font-extrabold uppercase tracking-tight leading-none">Smile</span>
+    <span class="text-xl md:text-2xl font-extrabold uppercase tracking-tight leading-none -mt-1.5 md:-mt-2 pt-1.5 md:pt-2">Studio</span>
+    <span class="text-[8px] md:text-[9px] font-medium leading-none mt-1.5 md:mt-2">quality dental care · Tbilisi</span>
+  </a>
+  <div class="hidden md:flex items-center gap-6">
+    <span class="text-sm font-semibold text-black">Dental Emergency: +995 32 2 00 00 00</span>
+    <button class="px-6 py-3 bg-white rounded-full border border-black text-sm font-semibold hover:bg-black hover:text-white transition-colors duration-200">Menu</button>
+  </div>
+  <button id="burger" class="md:hidden w-10 h-10 flex items-center justify-center relative" aria-label="Menu">
+    <span class="absolute h-0.5 w-6 bg-black rounded-full transition-all duration-300 -translate-y-2"></span>
+    <span class="absolute h-0.5 w-6 bg-black rounded-full transition-all duration-300"></span>
+    <span class="absolute h-0.5 w-6 bg-black rounded-full transition-all duration-300 translate-y-2"></span>
+  </button>
+</nav>
+<div id="mm" class="md:hidden fixed inset-0 z-40 pointer-events-none">
+  <div id="mmb" class="absolute inset-0 bg-black/20 backdrop-blur-sm opacity-0 transition-opacity duration-500"></div>
+  <div id="mmp" class="absolute top-0 right-0 h-full w-[85%] max-w-sm bg-white shadow-2xl translate-x-full transition-transform duration-500">
+    <div class="flex flex-col justify-center h-full px-8 gap-1" id="mml"></div>
+  </div>
+</div>
+
+<section id="s1" class="h-screen w-full overflow-hidden flex flex-col pt-24 px-3 md:px-5 pb-1.5 md:pb-2 gap-1.5 md:gap-2">
+  <div class="mc rv w-full h-14 md:h-20 shrink-0 rounded-xl md:rounded-2xl overflow-hidden relative"><span class="flex items-center justify-center h-full text-black text-lg md:text-3xl font-bold text-center relative z-10">Advanced Dentistry</span></div>
+  <div class="mc rv w-full h-14 md:h-20 shrink-0 rounded-xl md:rounded-2xl overflow-hidden relative"><span class="flex items-center justify-center h-full text-black text-lg md:text-3xl font-bold text-center relative z-10">High Quality Equipment</span></div>
+  <div class="mc rv w-full h-14 md:h-20 shrink-0 rounded-xl md:rounded-2xl overflow-hidden relative"><span class="flex items-center justify-center h-full text-black text-lg md:text-3xl font-bold text-center relative z-10">Friendly Staff</span></div>
+  <div class="mc rv w-full flex-1 min-h-0 rounded-xl md:rounded-2xl overflow-hidden relative">
+    <p class="absolute top-4 left-4 md:top-7 md:left-7 text-black text-xs md:text-sm font-semibold leading-4 md:leading-5 max-w-[200px] md:max-w-[300px] z-10">We provide professional dental services<br>that match the latest technologies</p>
+    <div class="absolute bottom-5 left-3 md:bottom-8 md:left-4 z-10">
+      <span class="block text-black text-xs md:text-sm font-semibold mb-1 md:mb-2">Trusted Dentist in Vake, Tbilisi</span>
+      <h1 class="text-black text-[clamp(3rem,11vw,11rem)] font-bold leading-[0.79] tracking-tight">Dental<br>Care</h1>
+    </div>
+    <span class="absolute bottom-6 right-4 md:bottom-10 md:right-8 text-white text-xs md:text-sm font-semibold z-10">Free Consultation</span>
+  </div>
+</section>
+
+<section id="s2" class="min-h-screen md:h-screen w-full overflow-hidden flex flex-col pt-1.5 md:pt-2 px-3 md:px-5 pb-1.5 md:pb-2 gap-1.5 md:gap-2">
+  <div class="flex-1 min-h-0 grid grid-cols-1 md:grid-cols-2 md:grid-rows-[1fr_1fr_0.8fr] gap-1.5 md:gap-2">
+    <div class="mc rv rounded-xl md:rounded-2xl overflow-hidden relative min-h-[160px] md:min-h-0">
+      <h2 class="absolute top-4 left-5 md:top-6 md:left-7 text-white md:text-black text-2xl md:text-3xl font-bold z-10">Smile Gallery</h2>
+      <p class="absolute bottom-4 left-5 md:bottom-6 md:left-7 text-white md:text-black text-xs md:text-sm font-semibold z-10">Our cosmetic dental work</p>
+    </div>
+    <div class="mc rv md:row-span-2 rounded-xl md:rounded-2xl overflow-hidden relative min-h-[200px] md:min-h-0">
+      <p class="absolute bottom-16 left-5 md:bottom-20 md:left-7 text-white text-xs md:text-sm font-semibold leading-4 md:leading-5 z-10">If you want a gorgeous smile,<br>call us to ask about a smile makeover.</p>
+      <a href="#" class="absolute bottom-4 right-4 md:bottom-6 md:right-6 px-5 py-3 md:px-8 md:py-5 bg-white rounded-full text-black text-base md:text-xl font-bold z-10 hover:scale-105 transition-transform">Call Us</a>
+    </div>
+    <div class="mc rv rounded-xl md:rounded-2xl overflow-hidden relative min-h-[160px] md:min-h-0">
+      <h2 class="absolute top-4 left-5 md:top-6 md:left-7 text-white md:text-black text-[clamp(3rem,7vw,6rem)] font-bold leading-[0.9] z-10">Smile<br>makeover</h2>
+    </div>
+    <div class="mc rv col-span-1 md:col-span-2 rounded-xl md:rounded-2xl overflow-hidden relative min-h-[200px] md:min-h-0">
+      <div class="absolute inset-0 z-10 flex flex-wrap md:flex-nowrap gap-1.5 md:gap-2 p-2 md:p-3" id="svcs"></div>
+    </div>
+  </div>
+</section>
+
+<section id="s3" class="min-h-screen md:h-screen w-full overflow-hidden flex flex-col pt-1.5 md:pt-2 px-3 md:px-5 pb-1.5 md:pb-2 gap-1.5 md:gap-2">
+  <div class="flex-1 min-h-0 grid grid-cols-1 md:grid-cols-2 gap-1.5 md:gap-2">
+    <div class="flex flex-col gap-1.5 md:gap-2">
+      <div class="rv rounded-xl md:rounded-2xl bg-stone-50 p-5 md:p-7 flex flex-col justify-between flex-[1.2] min-h-[180px] md:min-h-0">
+        <h2 class="text-[clamp(3rem,7vw,6.5rem)] font-bold leading-[0.95] text-black">Implant<br>Dentistry</h2>
+        <p class="text-xs md:text-sm font-semibold text-black">Restore missing teeth · from 1,500 ₾</p>
+      </div>
+      <div class="rv flex gap-1.5 md:gap-2 flex-1 min-h-[140px] md:min-h-0">
+        <div class="flex-1 rounded-xl md:rounded-2xl overflow-hidden"><img id="i1" alt="Dental implant procedure" class="w-full h-full object-cover"></div>
+        <div class="flex-1 rounded-xl md:rounded-2xl overflow-hidden"><img id="i2" alt="Dental restoration" class="w-full h-full object-cover"></div>
+      </div>
+      <div class="rv rounded-xl md:rounded-2xl bg-zinc-200 p-5 md:p-7 flex items-end justify-between flex-[0.8] min-h-[160px] md:min-h-0">
+        <div><p class="text-xs md:text-sm font-semibold text-black mb-2 md:mb-3">Consultation</p><h3 class="text-xl md:text-3xl font-bold text-black leading-6 md:leading-8">Dental<br>Restoration<br>Services</h3></div>
+        <a href="#" class="px-5 py-3 md:px-8 md:py-5 bg-white rounded-full text-black text-base md:text-xl font-bold hover:scale-105 transition-transform">Book Online</a>
+      </div>
+    </div>
+    <div class="rv rounded-xl md:rounded-2xl overflow-hidden relative min-h-[350px] md:min-h-0">
+      <img id="i3" alt="Smiling patient" class="w-full h-full object-cover">
+      <div class="absolute bottom-3 left-3 right-3 md:bottom-5 md:left-5 md:right-5 flex gap-1.5 md:gap-2">
+        <div class="flex-1 bg-white rounded-xl md:rounded-2xl p-3 md:p-5 flex flex-col justify-between h-36 md:h-52">
+          <h4 class="text-lg md:text-2xl font-bold text-black leading-5 md:leading-7">The Process<br>of Installing<br>Implants</h4>
+          <span class="self-end w-9 h-9 md:w-12 md:h-12 rounded-full border border-black flex items-center justify-center"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" class="rotate-[-45deg]"><path d="M1 7h12m0 0L8 2m5 5L8 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+        <div class="flex-1 bg-white/20 backdrop-blur-xl rounded-xl md:rounded-2xl p-3 md:p-5 flex flex-col justify-between h-36 md:h-52">
+          <h4 class="text-lg md:text-2xl font-bold text-white leading-5 md:leading-7">Caring<br>for Dental<br>Implants</h4>
+          <span class="self-end w-9 h-9 md:w-12 md:h-12 rounded-full border border-white flex items-center justify-center text-white"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" class="rotate-[-45deg]"><path d="M1 7h12m0 0L8 2m5 5L8 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<footer class="px-5 py-6 text-[11px] tracking-widest uppercase text-neutral-400">Smile Studio Tbilisi · Concept website · Designed by BRANTSY Production</footer>
+
+<script>
+{
+const P=n=>'https://images.higgs.ai/?default=1&output=webp&url='+encodeURIComponent('https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/'+n+'.png')+'&w=1280&q=85';
+const HERO=P('hf_20260624_113640_ccf3cf97-d447-425b-a134-d7b09fc743fc'),S2=P('hf_20260624_114219_414dfe80-f15c-4e25-bf52-b13721f4bd88');
+document.getElementById('i1').src=P('hf_20260624_115253_c19ab167-8dd5-48b4-967d-b9f0d9d6e8fb');
+document.getElementById('i2').src=P('hf_20260624_115237_fc519057-6e87-4abf-999a-9610b8b085b4');
+document.getElementById('i3').src=P('hf_20260624_114355_752ba9e6-0942-4abb-9047-5d9bb16632e9');
+const svcs=[['Dental\nVeneers','01',1],['Dental\nCrowns','02',0],['Teeth\nWhitening','03',0],['Dental\nImplants',null,0]];
+document.getElementById('svcs').innerHTML=svcs.map(s=>'<div class="flex-1 min-w-[calc(50%-4px)] md:min-w-0 rounded-xl md:rounded-2xl p-3 md:p-5 flex flex-col justify-between '+(s[2]?'bg-white/90 backdrop-blur-md':'bg-white/20 backdrop-blur-xl')+'"><h3 class="text-xl md:text-4xl font-bold leading-[1.05] whitespace-pre-line '+(s[2]?'text-black':'text-white')+'">'+s[0]+'</h3>'+(s[1]?'<span class="self-end w-8 h-8 md:w-12 md:h-12 rounded-full border flex items-center justify-center text-xs md:text-sm font-semibold '+(s[2]?'border-black text-black':'border-white text-white')+'">'+s[1]+'</span>':'')+'</div>').join('');
+// masked cards
+const mob=matchMedia('(max-width: 767px)');
+function mask(sec,img,fm,fd){const cards=[...sec.querySelectorAll('.mc')];const im=new Image();
+ const run=()=>{const r=sec.getBoundingClientRect();if(!im.naturalWidth)return;const iw=im.naturalWidth*(r.height/im.naturalHeight),fx=mob.matches?fm:fd;
+  cards.forEach(c=>{const b=c.getBoundingClientRect(),x=b.left-r.left,y=b.top-r.top,ov=iw>r.width?iw-r.width:0;
+   c.style.backgroundImage='url("'+img+'")';c.style.backgroundSize='auto '+r.height+'px';c.style.backgroundPosition=(-(x+ov*fx))+'px '+(-y)+'px';});};
+ im.onload=run;im.src=img;new ResizeObserver(run).observe(sec);}
+mask(document.getElementById('s1'),HERO,.7,.8);mask(document.getElementById('s2'),S2,.65,.8);
+// reveal
+document.querySelectorAll('section').forEach(sec=>{sec.querySelectorAll('.rv').forEach((el,i)=>el.style.transitionDelay=(i*120)+'ms');
+ const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){sec.classList.add('in');io.disconnect();}},{threshold:.15});io.observe(sec);});
+// splash
+const sp=document.getElementById('splash'),ct=document.getElementById('count');let n=0;
+const it=setInterval(()=>{n++;ct.textContent=n;if(n>=100){clearInterval(it);setTimeout(()=>sp.style.opacity=0,200);setTimeout(()=>sp.remove(),900);}},20);
+// mobile menu
+const links=['Home','Services','About','Gallery','Contact'];
+document.getElementById('mml').innerHTML=links.map((l,i)=>'<a href="#" class="text-4xl font-bold text-black hover:text-neutral-500 transition-all duration-500 opacity-0 translate-x-8" style="transition-delay:'+(100+i*60)+'ms">'+l+'</a>').join('')+'<div class="mt-8 pt-8 border-t border-neutral-200 transition-all duration-500 opacity-0 translate-x-8" style="transition-delay:450ms"><p class="text-sm font-semibold text-black mb-4">Dental Emergency: +995 32 2 00 00 00</p><button class="w-full px-6 py-4 bg-black rounded-full text-white text-sm font-semibold hover:bg-neutral-800 transition-colors duration-200">Book Appointment</button></div>';
+let open=false;const b=document.getElementById('burger'),[t,m,bt]=b.children;
+function set(o){open=o;document.getElementById('mm').style.pointerEvents=o?'auto':'none';document.getElementById('mmb').style.opacity=o?1:0;
+ document.getElementById('mmp').style.transform=o?'translateX(0)':'translateX(100%)';
+ document.querySelectorAll('#mml>*').forEach(x=>{x.classList.toggle('opacity-0',!o);x.classList.toggle('translate-x-8',!o);});
+ t.className='absolute h-0.5 w-6 bg-black rounded-full transition-all duration-300 '+(o?'rotate-45':'-translate-y-2');
+ m.className='absolute h-0.5 w-6 bg-black rounded-full transition-all duration-300 '+(o?'opacity-0 scale-x-0':'');
+ bt.className='absolute h-0.5 w-6 bg-black rounded-full transition-all duration-300 '+(o?'-rotate-45':'translate-y-2');
+ document.body.style.overflow=o?'hidden':'';}
+b.onclick=()=>set(!open);document.getElementById('mmb').onclick=()=>set(false);
+}
+</script>
+</body>
+</html>

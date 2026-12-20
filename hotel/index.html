@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Savarra — Lodge &amp; Stays</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Krona+One&family=Syncopate:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--serif:"Cormorant Garamond",Georgia,serif;--label:"Krona One",Arial,sans-serif;--wide:"Syncopate",Arial,sans-serif;
+ --dark:#120c07;--stage:#edd9cf;--cream:#f0e2d4;--ember:#c9926a;--ink:#1c120a;--sand:#c09272;--u:min(calc(100vw / 1440),calc(100vh / 900))}
+@media (max-width:991px){:root{--u:calc(100vw / 390)}}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--dark);color:var(--cream)}
+body{overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.lbl{font-family:var(--label);text-transform:uppercase;letter-spacing:.06em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.area{position:relative;height:400vh;background:var(--sand)}
+.hero-w{position:sticky;top:0;height:100vh;overflow:hidden;z-index:1;transform-origin:50% 50%}
+.hero-video{position:absolute;inset:0;width:100%;height:100%}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+.hero-s{position:absolute;inset:0}
+.hero-s::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(18,12,7,.62) 0%,rgba(18,12,7,.38) 26%,transparent 52%)}
+.nav{position:absolute;left:0;right:0;top:calc(30*var(--u));height:calc(40*var(--u));padding:0 calc(36*var(--u)) 0 calc(28*var(--u));display:flex;align-items:center;justify-content:space-between}
+.nav .l,.nav .r{display:flex;align-items:center;gap:calc(42*var(--u));font-size:max(11px,calc(13*var(--u)))}
+.nav .r{gap:calc(26*var(--u))}
+.burg{display:flex;align-items:center;gap:calc(14*var(--u))}
+.burg i{width:calc(30*var(--u));height:calc(15*var(--u));border-top:calc(2*var(--u)) solid;border-bottom:calc(2*var(--u)) solid}
+.logo{font-family:var(--wide);font-weight:700;font-size:calc(30*var(--u));letter-spacing:.01em;position:absolute;left:50%;transform:translateX(-50%)}
+.pill{height:calc(35*var(--u));padding:0 calc(22*var(--u));border-radius:999px;background:var(--ember);display:flex;align-items:center;font-size:max(11px,calc(12.5*var(--u)))}
+.hlabel{position:absolute;left:calc(52*var(--u));top:calc(132*var(--u));font-size:calc(22*var(--u));letter-spacing:.09em}
+.wm{position:absolute;left:50%;transform:translateX(-50%);bottom:max(calc(176*var(--u)),8px);width:calc(980*var(--u));height:calc(182*var(--u));filter:drop-shadow(0 calc(3*var(--u)) calc(14*var(--u)) rgba(10,6,3,.55))}
+.wm canvas{width:100%;height:100%;display:block}
+.badge{position:absolute;width:calc(146*var(--u));height:calc(146*var(--u));left:calc(50% - 58*var(--u));bottom:max(calc(372*var(--u)),calc(18px + 182*var(--u)));border:calc(1.5*var(--u)) solid rgba(240,226,212,.9);border-radius:50%;display:grid;place-items:center;text-align:center;font-size:max(11px,calc(12*var(--u)));line-height:1.35}
+.info{position:absolute;left:calc(425*var(--u));right:calc(10*var(--u));bottom:calc(52*var(--u));display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
+.info div{position:relative}
+.info div+div::before{content:"";position:absolute;left:0;top:calc(-6*var(--u));bottom:calc(-6*var(--u));width:calc(1.5*var(--u));background:var(--cream)}
+.info b{display:block;font-weight:400;font-size:max(11px,calc(13.5*var(--u)))}
+.info small{display:block;font-size:max(11px,calc(9.5*var(--u)));letter-spacing:.08em;opacity:.9;margin-top:4px}
+.pop{opacity:0;transform:translateY(60%);transition:opacity 1.2s cubic-bezier(.25,1,.5,1),transform 1.2s cubic-bezier(.25,1,.5,1)}
+.loaded .pop{opacity:1;transform:none}
+.badge.pop{transform:scale(0) rotate(-25deg)}.loaded .badge.pop{transform:none;transition-delay:.5s}
+.scene{position:absolute;left:0;width:100%;pointer-events:none}
+.scene canvas{width:100%;height:100%;display:block}
+.intro-over{top:200vh;height:200vh;z-index:2}
+@media (max-width:991px){
+ .area{height:200vh}.hero-video{display:none}.hero-img{display:block}
+ .nav .hide{display:none}.logo{font-size:calc(17*var(--u))}
+ .hlabel{top:calc(78*var(--u));font-size:calc(13*var(--u))}
+ .wm{width:calc(358*var(--u));height:calc(70*var(--u));bottom:calc(34px + 92*var(--u))}
+ .badge{width:calc(100*var(--u));height:calc(100*var(--u));top:calc(128*var(--u));bottom:auto;left:50%;transform:translateX(-50%)}
+ .loaded .badge.pop{transform:translateX(-50%)}
+ .info{left:10px;right:10px;bottom:34px}.info b{font-size:max(11px,calc(9*var(--u)))}.info small{display:none}
+ .intro-over{top:100vh;height:100vh}}
+</style>
+<div class="area" id="top">
+  <div class="hero-w" id="heroW">
+    <canvas class="hero-video" id="heroCv"></canvas>
+    <img class="hero-img" id="heroImg" alt="">
+    <div class="hero-s" id="heroS">
+      <nav class="nav lbl">
+        <div class="l pop"><a class="burg" href="#prologue"><i></i>Menu</a><a class="hide" href="#prologue">About</a></div>
+        <a class="logo pop" href="#top">SAVARRA</a>
+        <div class="r pop"><span class="hide">EN</span><a class="pill" href="#prologue">Book a stay</a></div>
+      </nav>
+      <div class="hlabel lbl pop" id="hl">Lodge &amp; Stays</div>
+      <div class="wm" id="wm"><canvas id="wmCv"></canvas></div>
+      <a class="badge lbl pop" href="#prologue">Stay at<br>Savarra</a>
+      <div class="info lbl">
+        <div class="pop"><b>Private lodge</b><small>Southern plains</small></div>
+        <div class="pop"><b>Suites &amp; tents</b><small>Fourteen only</small></div>
+        <div class="pop"><b>Open all year</b><small>Guided game drives</small></div>
+      </div>
+    </div>
+  </div>
+  <div class="scene intro-over"><canvas id="introCv"></canvas></div>
+</div>
+
+<style>
+#prologue{position:relative;height:118vh;background:var(--dark);z-index:3;overflow:hidden}
+#prologue canvas{position:absolute;inset:0;width:100%;height:100%}
+.quote{position:absolute;right:calc(52*var(--u));top:calc(110*var(--u));width:calc(600*var(--u));text-align:right;font-family:var(--serif);font-weight:600;text-transform:uppercase;font-size:calc(47*var(--u));line-height:1.03;letter-spacing:-.005em}
+.quote span{opacity:.1;transition:opacity .3s}
+.plabel{position:absolute;bottom:calc(30*var(--u));left:50%;transform:translateX(-50%);font-size:max(11px,calc(11.5*var(--u)));display:flex;gap:calc(14*var(--u))}
+.plabel::before,.plabel::after{content:"• • •"}
+.band{height:26vh;position:relative;background:var(--dark)}
+.band canvas{width:100%;height:100%;display:block}
+@media (max-width:991px){#prologue{height:auto;padding:calc(70*var(--u)) 0 calc(330*var(--u))}.quote{position:relative;right:auto;top:auto;width:auto;padding:0 20px;font-size:calc(25*var(--u))}.band{height:16vh}}
+</style>
+<section id="prologue">
+  <canvas id="proCv"></canvas>
+  <p class="quote" id="quote">Where the plains stretch gold to the edge of the sky and the night fire gathers old stories, Savarra opens a door to the wild that never closes</p>
+  <div class="plabel lbl">Prologue</div>
+</section>
+<div class="band"><canvas id="bandCv"></canvas></div>
+
+<style>
+#why{position:relative;height:300vh;background:var(--stage);color:var(--ink)}
+.why-sticky{position:sticky;top:0;height:100vh;overflow:hidden}
+.why-sticky>canvas{position:absolute;inset:0;width:100%;height:100%}
+.frame{position:absolute;left:50%;top:50%;width:calc(1440*var(--u));height:calc(790*var(--u));transform:translate(-50%,-50%)}
+.tb{position:absolute;left:calc(215*var(--u));top:calc(400*var(--u));transform-origin:40% 60%}
+.tb .lbl{position:relative;left:calc(172*var(--u) - 215*var(--u));color:#3a2618;font-size:max(11px,calc(11.5*var(--u)));display:flex;gap:calc(14*var(--u))}
+.tb .lbl::before,.tb .lbl::after{content:"• • •"}
+.tb h2{margin-top:calc(42*var(--u));font-family:var(--serif);font-weight:600;font-size:calc(90*var(--u));text-transform:uppercase;line-height:.74;letter-spacing:-.012em}
+.tb h2 span{display:block;margin-left:calc(107*var(--u))}
+.cd{position:absolute;background-size:204% 204%;box-shadow:0 calc(10*var(--u)) calc(30*var(--u)) rgba(60,35,15,.22)}
+.cd::after{content:"";position:absolute;right:calc(14*var(--u));bottom:calc(14*var(--u));width:calc(36*var(--u));height:calc(36*var(--u));border-radius:50%;border:calc(1.5*var(--u)) solid #fff;background:radial-gradient(circle,transparent 60%,transparent)}
+.cd i{position:absolute;right:calc(28*var(--u));bottom:calc(28.5*var(--u));width:calc(8*var(--u));height:calc(8*var(--u));border-top:calc(1.5*var(--u)) solid #fff;border-right:calc(1.5*var(--u)) solid #fff;transform:rotate(45deg)}
+.cd .cap{position:absolute;left:calc(14*var(--u));bottom:calc(14*var(--u));font-family:var(--label);font-size:max(11px,calc(11*var(--u)));text-transform:uppercase;color:#fff;letter-spacing:.06em;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+.foot{background:var(--stage);color:#6d4638;text-align:center;padding:30px 20px 40px;font-family:var(--label);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+@media (max-width:991px){#why{height:auto;padding:80px 20px}.why-sticky{position:relative;height:auto;overflow:visible}.frame{position:relative;left:auto;top:auto;width:auto;height:auto;transform:none}.tb{position:relative;left:auto;top:auto}.tb .lbl{left:0}.tb h2{font-size:calc(44*var(--u))}.cd{position:relative!important;left:auto!important;top:auto!important;width:100%!important;height:auto!important;aspect-ratio:3/2;margin-top:16px}.cd.c2{width:78%!important;margin-left:22%}}
+</style>
+<section id="why">
+  <div class="why-sticky">
+    <canvas id="whyCv"></canvas>
+    <div class="frame">
+      <div class="tb" id="tb"><div class="lbl">Uniqueness</div><h2>Why Savarra<span>captivates</span></h2></div>
+      <a class="cd c1" href="#" aria-label="Canvas suite" style="left:calc(628*var(--u));top:calc(93*var(--u));width:calc(408*var(--u));height:calc(275*var(--u));background-position:1% 1%;z-index:3"><span class="cap">Canvas suite</span><i></i></a>
+      <a class="cd c2" href="#" aria-label="Open-air bath" style="left:calc(1050*var(--u));top:calc(143*var(--u));width:calc(275*var(--u));height:calc(182*var(--u));background-position:99% 1%;z-index:2"><span class="cap">Open-air bath</span><i></i></a>
+      <a class="cd c3" href="#" aria-label="Fire lounge" style="left:calc(964*var(--u));top:calc(340*var(--u));width:calc(409*var(--u));height:calc(203*var(--u));background-position:1% 99%;z-index:2"><span class="cap">Fire lounge</span><i></i></a>
+    </div>
+  </div>
+</section>
+<div class="foot">Savarra · Concept website · Designed by BRANTSY Production</div>
+
+<script src="../shared/film.js"></script>
+<script>
+{
+const {clamp,lin,mix,proxy}=BX;
+const CF='https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/';
+const A={dolly:CF+'hf_20261127_075326_45e42d39-00f4-4c74-9c90-5ba233fb43f4.mp4',herd:CF+'hf_20261127_075332_3402758d-81b7-4c2f-a15e-4af2c1d39f3b.mp4',grow:CF+'hf_20261127_075342_e4d5673d-dce5-4f3a-bbf6-b954479997e2.mp4',egrets:CF+'hf_20261127_075346_035c9c3b-fa18-4c20-8e09-5b3ab8ae5c0b.mp4'};
+const IMG=k=>proxy(CF+k+'.png',1400);
+const I={plate:IMG('hf_20261127_075131_03af1295-d235-4be2-98ac-3762e8b10de0'),acacia:IMG('hf_20261127_075134_28bc20a4-7a98-45c6-8c50-9ab46dfa7187'),hills:IMG('hf_20261127_090756_1f4f07e2-2ea7-49d7-b623-a0587dd288f5'),huts:IMG('hf_20261127_090801_6b5e67c6-077f-4ba6-9179-86abaebda375'),cloud:IMG('hf_20261127_090805_2a28cc34-c9b1-448e-aba8-6abc89cc2de6'),cards:proxy(CF+'hf_20261127_075144_175f1302-11c1-4f72-b7ef-35320b7d50e1.png',2048)};
+const $=id=>document.getElementById(id);
+const DESK=innerWidth>=992,RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let bp=DESK;addEventListener('resize',()=>{if((innerWidth>=992)!==bp)location.reload();});
+document.querySelectorAll('.cd').forEach(c=>c.style.backgroundImage='url("'+I.cards+'")');
+$('heroImg').src=I.plate;
+// shared media
+const vids={};function vid(src){if(vids[src])return vids[src];const v=document.createElement('video');v.muted=true;v.playsInline=true;v.crossOrigin='anonymous';v.preload='auto';v.loop=src!==A.grow;v.src=src;vids[src]=v;return v;}
+const imgs={};function img(src){if(imgs[src])return imgs[src];const i=new Image();i.crossOrigin='anonymous';i.src=src;imgs[src]=i;return i;}
+
+// 2D slat renderer: draws each source as vertical bars whose width follows brightness
+function slat(canvas,opts){
+ const ctx=canvas.getContext('2d'),small=document.createElement('canvas'),sx=small.getContext('2d',{willReadFrequently:true});
+ const S={canvas,layers:opts.layers,bg:opts.bg,fill:opts.fill,visible:false,draw};
+ const ro=new ResizeObserver(()=>{const d=Math.min(1.5,devicePixelRatio||1);canvas.width=canvas.clientWidth*d;canvas.height=canvas.clientHeight*d;});ro.observe(canvas);
+ new IntersectionObserver(e=>{S.visible=e[0].isIntersecting;S.layers.forEach(l=>{if(l.el&&l.el.tagName==='VIDEO'){if(S.visible)l.el.play().catch(()=>{});}});},{rootMargin:'20% 0px 20% 0px'}).observe(canvas);
+ function pct(v,tot){return typeof v==='string'?(v.endsWith('vw')?parseFloat(v)/100*canvas.clientWidth*(canvas.width/canvas.clientWidth):parseFloat(v)/100*tot):v*tot;}
+ function draw(){
+  const W=canvas.width,H=canvas.height;if(!W||!H)return;
+  if(opts.bg){ctx.fillStyle=opts.bg;ctx.fillRect(0,0,W,H);}else ctx.clearRect(0,0,W,H);
+  ctx.fillStyle=opts.fill;
+  for(const L of S.layers){
+   const src=L.el;if(!src)continue;const ready=src.tagName==='VIDEO'?src.readyState>=2:(src.complete&&src.naturalWidth)||src.tagName==='CANVAS';if(!ready)continue;
+   const gx=L.gx||100,gy=L.gy||100;small.width=gx;small.height=gy;sx.fillStyle='#000';sx.fillRect(0,0,gx,gy);
+   sx.imageSmoothingQuality='high';
+   if(L.uv){const [u0,v0,u1,v1]=L.uv,sw=src.videoWidth||src.naturalWidth||src.width,sh=src.videoHeight||src.naturalHeight||src.height;sx.drawImage(src,u0*sw,v0*sh,(u1-u0)*sw,(v1-v0)*sh,0,0,gx,gy);}else sx.drawImage(src,0,0,gx,gy);
+   const d=sx.getImageData(0,0,gx,gy).data;
+   const x0=pct(L.x,W)+(L.dx?L.dx*W:0),y0=pct(L.y,H),w=pct(L.w,W),h=pct(L.h,H),cw=w/gx,ch=h/gy;
+   const bp=L.bp,wp=L.wp,cut=L.cut==null?.035:L.cut,gam=L.gamma||1,fade=L.fade||0;
+   if(Math.abs(wp-bp)<.6)continue;
+   for(let j=0;j<gy;j++){const yy=y0+j*ch;if(yy>H||yy+ch<0)continue;
+    for(let i=0;i<gx;i++){const ii=L.flipX?gx-1-i:i,k=(j*gx+ii)*4;let r=d[k]/255,g=d[k+1]/255,b=d[k+2]/255;
+     if(r<cut&&g<cut&&b<cut)continue;
+     if(gam!==1){r=Math.pow(r,gam);g=Math.pow(g,gam);b=Math.pow(b,gam);}
+     let br=((r+g+b)/3*255-bp)/(wp-bp);br=clamp(br);
+     if(fade){br=mix(br,1,1-clamp(j/gy/fade));}
+     const lw=(1-br)*1.04-.02;if(lw<=0)continue;
+     const xx=x0+i*cw;ctx.fillRect(xx+cw*(1-Math.min(1,lw))/2,yy,cw*Math.min(1,lw),ch+.5);}}
+  }}
+ return S;}
+
+// wordmark texture
+function wordmark(){const c=document.createElement('canvas');c.width=2400;c.height=440;const x=c.getContext('2d');
+ x.fillStyle='#000';x.fillRect(0,0,2400,440);x.fillStyle='#fff';x.font='700 300px Syncopate';
+ const m=x.measureText('SAVARRA');x.save();x.translate(1200,352);x.scale(2400*.98/m.width,1.08);x.textAlign='center';x.fillText('SAVARRA',0,0);x.restore();
+ const cols=DESK?240:150,cwid=2400/cols,id=x.getImageData(0,0,2400,440),d=id.data;let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+ const out=document.createElement('canvas');out.width=2400;out.height=440;const o=out.getContext('2d');o.fillStyle='#000';o.fillRect(0,0,2400,440);
+ for(let ci=0;ci<cols;ci++){const xc=Math.floor((ci+.5)*cwid);let top=-1,bot=-1;for(let yy=0;yy<440;yy++){if(d[(yy*2400+xc)*4]>128){if(top<0)top=yy;bot=yy;}}
+  const v=Math.round((.7+rnd()*.2)*255);o.fillStyle='rgb('+v+','+v+','+v+')';
+  for(let yy=0;yy<440;yy++)if(d[(yy*2400+xc)*4]>128)o.fillRect(ci*cwid,yy,cwid,1);
+  if(top>=0){const up=60*rnd()*rnd(),dn=90*rnd()*rnd(),sw=cwid*.34;o.fillRect(ci*cwid+(cwid-sw)/2,top-up,sw,up);o.fillRect(ci*cwid+(cwid-sw)/2,bot,sw,dn);}}
+ return{canvas:out,cols};}
+
+const scenes=[];
+document.fonts.load('700 100px Syncopate').then(()=>{
+ const w=wordmark();
+ const wmL={el:w.canvas,x:0,y:0,w:1,h:1,gx:w.cols,gy:60,bp:255,wp:255.5,cut:.02};
+ const wm=slat($('wmCv'),{layers:[wmL],fill:'#f0e2d4'});scenes.push(wm);
+ const t0=performance.now()+350;
+ (function grow(n){const k=clamp((n-t0)/1600),e=1-Math.pow(1-k,3);wmL.wp=RM?0:mix(255.5,0,e);if(k<1)requestAnimationFrame(grow);})(t0);
+ // the slat shader inverts here: bright text -> thin; we want text as thick bars, so bp>wp
+ wmL.bp=255;
+});
+// intro over scene (sand bg, dark bars)
+const intro=slat($('introCv'),{fill:'#120c07',layers:[
+ {el:img(I.hills),x:0,y:.4,w:1,h:.6,bp:25,wp:200,cut:.003},
+ {el:img(I.huts),x:.56,y:.66,w:.14,h:.12,bp:25,wp:200},
+ ...(DESK?[{el:img(I.acacia),x:.70,y:.42,w:.435,h:.52,bp:55,wp:175,gx:150,gy:100}]:[]),
+ {el:vid(A.herd),x:0,y:.72,w:.72,h:.32,bp:15,wp:255,gx:200,gy:150,cut:.01},
+ ...(DESK?[{el:img(I.cloud),x:.05,y:.25,w:.65,h:'45vw',gamma:.55,bp:25,wp:255,id:'cloud'}]:[]),
+ {el:vid(A.egrets),x:-.3333,y:.30,w:.3333,h:DESK?'33.33vw':'66.66vw',bp:255,wp:0,cut:.01,id:'eg'}]});
+scenes.push(intro);
+// prologue (dark bg, cream bars, inverted)
+const pro=slat($('proCv'),{fill:'#f0e2d4',layers:DESK?[
+ {el:vid(A.grow),x:-.08,y:.08,w:.36,h:.90,bp:200,wp:25,gx:125,gy:150,cut:.01},
+ {el:vid(A.grow),x:.62,y:.40,w:.24,h:.58,bp:200,wp:25,gx:125,gy:150,cut:.01,flipX:true},
+ {el:vid(A.herd),x:.08,y:.52,w:.50,h:.38,bp:200,wp:25,gx:200,gy:120,cut:.01},
+ {el:vid(A.egrets),x:-.2,y:.39,w:.2,h:'20vw',bp:255,wp:0,gx:140,gy:140,cut:.01,id:'eg2'}]:[
+ {el:vid(A.grow),x:-.22,y:.52,w:.70,h:.48,bp:200,wp:25,gx:125,gy:150,cut:.01},
+ {el:vid(A.grow),x:.52,y:.64,w:.52,h:.36,bp:200,wp:25,gx:125,gy:150,cut:.01,flipX:true},
+ {el:vid(A.herd),x:-.04,y:.72,w:.92,h:.26,bp:200,wp:25,gx:200,gy:120,cut:.01},
+ {el:vid(A.egrets),x:-.5,y:.40,w:.5,h:'50vw',bp:255,wp:0,gx:140,gy:140,cut:.01,id:'eg2'}]});
+scenes.push(pro);
+// band
+(function(){const c=document.createElement('canvas');c.width=600;c.height=200;const x=c.getContext('2d');let s=11;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+ for(let i=0;i<600;i++){const lift=.5+.3*Math.sin(i/600*2.2*Math.PI+1.3)+rnd()*.12,hh=(.6-lift*.4)*200;const g=x.createLinearGradient(0,0,0,200);g.addColorStop(0,'rgb(4,4,4)');g.addColorStop(clamp(hh/200),'rgb(60,60,60)');g.addColorStop(1,'#fff');x.fillStyle=g;x.fillRect(i,0,1,200);}
+ scenes.push(slat($('bandCv'),{fill:'#edd9cf',layers:[{el:c,x:0,y:0,w:1,h:1,gx:150,gy:40,bp:255,wp:0,cut:.001}]}));})();
+// why scene
+const why=slat($('whyCv'),{fill:'#29190c',layers:[
+ {el:vid(A.egrets),x:130/1440,y:102/900,w:317/1440,h:316/900,bp:256,wp:255,gx:140,gy:140,cut:.01,fb:200,fw:55,id:'eg3'},
+ {el:img(I.acacia),x:1110/1440,y:35/900,w:300/1440,h:452/900,gamma:.6,bp:256,wp:255,gx:170,gy:150,flipX:true,fb:30,fw:235},
+ {el:img(I.acacia),x:15/1440,y:560/900,w:200/1440,h:301/900,gamma:.6,bp:256,wp:255,gx:170,gy:150,fb:30,fw:235}]});
+scenes.push(why);
+
+// hero dolly scrub
+const cv=$('heroCv'),hctx=cv.getContext('2d');
+const plate=img(I.plate);
+function sizeHero(){const d=Math.min(2,devicePixelRatio||1);cv.width=innerWidth*d;cv.height=innerHeight*d;film._last=null;}
+const film=DESK?new BrantsyFilm(A.dolly,{w:1280,h:720,quality:.9}):null;
+if(DESK){sizeHero();addEventListener('resize',sizeHero);}
+function drawPlate(){if(!plate.complete||!plate.naturalWidth)return;const sw=plate.naturalWidth,sh=plate.naturalHeight,sy=40/2048*sh,sH=1152/2048*sh;
+ const sc=Math.max(cv.width/sw,cv.height/sH),w=sw*sc,h=sH*sc;hctx.drawImage(plate,0,sy,sw,sH,(cv.width-w)/2,(cv.height-h)/2,w,h);}
+// quote chars
+const q=$('quote');q.innerHTML=q.textContent.split('').map(c=>c===' '?' ':'<span>'+c+'</span>').join('');const qs=[...q.querySelectorAll('span')];
+document.fonts.ready.then(()=>document.body.classList.add('loaded'));setTimeout(()=>document.body.classList.add('loaded'),2500);
+// smooth scroll for # links
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();t.scrollIntoView({behavior:RM?'auto':'smooth'});}));
+// card fly-in seeds
+let s3=3;const r3=()=>(s3=s3*16807%2147483647)/2147483647;
+const cards=[...document.querySelectorAll('.cd')].map((c,i)=>{const sg=()=>r3()<.5?-1:1;return{c,rx:(10*r3()+20)*sg(),ry:5*sg(),rot:(5*r3()+5)*sg(),i};});
+let sp=0,start=performance.now();
+function rect(el){const r=el.getBoundingClientRect();return r;}
+function loop(n){
+ const t=(n-start)/1000,vh=innerHeight;
+ const area=$('top'),ar=rect(area),aH=area.offsetHeight;
+ // dolly frame: start top top -> end 75% bottom
+ const pd=clamp(-ar.top/(aH*.75-vh));
+ if(film){if(!film.draw(hctx,pd*119/24))drawPlate();}
+ // label+wordmark exit
+ const pl=clamp(-ar.top/(aH*.5-vh));
+ [$('hl'),$('wm')].forEach(el=>{el.style.opacity=1-pl;el.style.translate='0 '+(-(DESK?100:60)*pl)+'%';el.style.scale=DESK?1-.5*pl:1;});
+ // hero shrink
+ const s0=DESK?.7:.5,ps=clamp((-ar.top-(aH*s0-vh))/(aH-vh-(aH*s0-vh))),es=1-Math.pow(1-ps,3);
+ $('heroW').style.transform='scale('+mix(1,DESK?.3:.55,es)+')';$('heroS').style.opacity=1-clamp(ps*3);
+ // intro scene motion
+ intro.layers.forEach(L=>{if(L.id==='cloud'){const r=rect($('introCv'));L.dx=-.30*clamp((vh-r.top)/(r.height*.5+vh));}if(L.id==='eg'){L.dx=1.3333*(((t%10)<5?0:((t%10)-5)/5));}});
+ const ir=rect($('introCv')),hp=clamp((vh-ir.top-ir.height*.5)/(ir.height));intro.layers[0].bp=mix(25,45,hp);intro.layers[0].wp=mix(200,175,hp);intro.layers[1].bp=mix(25,75,hp);intro.layers[1].wp=mix(200,150,hp);
+ // prologue egrets fly
+ pro.layers.forEach(L=>{if(L.id==='eg2'){const per=DESK?9:7,fl=DESK?7:5,k=(t%per)/fl;L.dx=k<=1?(DESK?1.2:1.5)*k:-1;}});
+ // quote highlight
+ const pr=rect($('prologue')),qk=clamp((vh*.75-pr.top)/(pr.height+vh*.75-vh*.6));
+ qs.forEach((c,i)=>{const kk=clamp(qk*qs.length*1.15-i);c.style.opacity=.1+.9*kk;});
+ // why
+ const wr=rect($('why')),wh=$('why').offsetHeight;
+ if(DESK){const tk=clamp((vh*.7-wr.top)/(vh*.7+vh*.4));const e=tk<.5?4*tk*tk*tk:1-Math.pow(-2*tk+2,3)/2;$('tb').style.transform='scale('+e+')';
+  const dk=clamp((vh*.8-wr.top)/(vh*.8+vh*.6));why.layers.forEach(L=>{L.bp=mix(256,L.fb,dk);L.wp=mix(255,L.fw,dk);});
+  const eg=why.layers[0],ew=317/1440,ek=(t%9)/7;eg.dx=ek<=1?(-ew+ek*(1+ew))-130/1440:-1;
+  const ck=clamp(-wr.top/(wh-vh))*(2*.45+1+.35),fl=document.querySelector('.frame').getBoundingClientRect().left;
+  cards.forEach(o=>{const k=clamp(ck-o.i*.45),e=1-Math.pow(1-k,3);
+   const fromX=innerWidth-(fl+o.c.offsetLeft)+40;
+   o.c.style.transform='translate('+(fromX*(1-e))+'px,0) translate('+(o.rx*(1-e))+'%,'+((o.ry+75+(o.i%2?-15:15))*(1-e))+'%) rotate('+(o.rot*(1-e))+'deg)';});}
+ else{why.layers.forEach(L=>{L.bp=L.fb;L.wp=L.fw;});}
+ scenes.forEach(S=>{if(S.visible)S.draw();});
+ requestAnimationFrame(loop);}
+requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>

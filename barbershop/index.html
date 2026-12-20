@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harlow &amp; Sons — Barbershop Tbilisi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Serif:ital@1&family=Inter:wght@400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#141821;--dark:#0F141E;--mid:#433A2D;--brass:#B8893A;--brass-hi:#D2A65A;--bone:#F1EEE8;--paper:#F7F4ED;--body:#2B2F38;--u:calc(100vw / 1440)}
+@media (max-width:1023px){:root{--u:calc(100vw / 1000)}}
+@media (max-width:767px){:root{--u:calc(100vw / 420)}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--dark)}
+body{font-family:Inter,system-ui,sans-serif;color:var(--bone);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.W{font-family:Archivo;font-stretch:125%;font-variation-settings:"wdth" 125;text-transform:uppercase}
+.I{font-family:"Instrument Serif";font-style:italic;font-weight:400}
+.btn{display:inline-flex;align-items:center;justify-content:center;font-family:Archivo;font-stretch:125%;font-variation-settings:"wdth" 125;font-weight:700;font-size:calc(13*var(--u));text-transform:uppercase;letter-spacing:.06em;padding:calc(16*var(--u)) calc(26*var(--u));line-height:1;transition:all .35s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn.brass{background:var(--brass);color:var(--ink)}.btn.brass:hover{background:var(--brass-hi)}
+.btn.ghost{border:1px solid rgba(241,238,232,.55);background:rgba(15,20,30,.18);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.btn.ghost:hover{border-color:var(--bone);background:rgba(241,238,232,.1)}
+.btn.inkb{background:var(--ink);color:var(--bone)}.btn.inkb:hover{background:var(--mid)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.nav{position:fixed;left:0;right:0;top:0;z-index:50;display:flex;align-items:center;gap:calc(40*var(--u));padding:calc(26*var(--u)) calc(46*var(--u));color:var(--bone);transition:color .4s}
+.nav::before{content:"";position:absolute;inset:0;background:rgba(241,238,232,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(20,24,33,.08);opacity:0;transition:opacity .4s;z-index:-1}
+.nav.light{color:var(--ink)}.nav.light::before{opacity:1}.nav.light .mark{color:var(--ink)}
+.burger{width:calc(32*var(--u));height:calc(22*var(--u));position:relative}
+.burger i{position:absolute;left:0;right:0;height:2px;background:currentColor;transition:all .45s}
+.burger i:nth-child(1){top:0}.burger i:nth-child(2){top:50%;margin-top:-1px}.burger i:nth-child(3){bottom:0}
+.open .burger i:nth-child(1){transform:translateY(calc(10*var(--u))) rotate(45deg)}.open .burger i:nth-child(2){opacity:0}.open .burger i:nth-child(3){transform:translateY(calc(-10*var(--u))) rotate(-45deg)}
+.nav .bk{font-weight:700;font-size:calc(16*var(--u));letter-spacing:.05em}
+.mark{margin-left:auto;font-weight:800;font-size:calc(19*var(--u));letter-spacing:.14em;color:var(--brass-hi);opacity:0}
+.rise{opacity:0;transform:translateY(calc(16*var(--u)));animation:rise 1.1s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+#menu{position:fixed;inset:0;z-index:40;background:var(--dark);clip-path:inset(0 0 100% 0);transition:clip-path .7s cubic-bezier(.22,1,.36,1);display:flex;flex-direction:column;justify-content:center;padding-left:calc(46*var(--u))}
+.open #menu{clip-path:inset(0)}
+#menu a{font-weight:900;font-size:calc(96*var(--u));line-height:.95;opacity:0;transform:translateY(40%);transition:all .7s cubic-bezier(.22,1,.36,1)}
+#menu a:hover{color:var(--brass-hi)}
+.open #menu a{opacity:1;transform:none}.open #menu a:nth-child(2){transition-delay:.06s}.open #menu a:nth-child(3){transition-delay:.12s}
+@media (max-width:767px){.nav{padding:calc(22*var(--u)) calc(20*var(--u))}.burger{width:calc(28*var(--u));height:calc(19*var(--u))}.nav .bk{font-size:calc(13*var(--u))}.mark{font-size:calc(13*var(--u));letter-spacing:.1em}#menu a{font-size:calc(52*var(--u))}}
+</style>
+<div id="root">
+<header class="nav W" id="nav">
+  <button class="burger rise" id="burger" aria-label="Menu"><i></i><i></i><i></i></button>
+  <a class="bk rise" style="animation-delay:.12s" href="#prices" data-go="prices">Book now</a>
+  <a class="mark" id="mark" href="#">Harlow &amp; Sons</a>
+</header>
+<nav id="menu" class="W"><a href="#story" data-go="story">Story</a><a href="#services" data-go="services">Services</a><a href="#prices" data-go="prices">Prices</a></nav>
+</div>
+
+<style>
+#heroTrack{position:relative}
+.hstage{position:sticky;top:0;height:100vh;overflow:hidden;background:var(--dark)}
+#walk{position:absolute;inset:0;width:100%;height:100%}
+.idle{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .2s}
+#idleWrap{position:absolute;inset:0;opacity:0;transition:opacity .35s}
+#idleWrap.on{opacity:1}
+.grad{position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(to top,rgba(10,12,18,.78),transparent);opacity:0;transition:opacity .6s}
+.grad.on{opacity:1}
+.cue{position:absolute;left:50%;bottom:calc(34*var(--u));transform:translateX(-50%);text-align:center;font-weight:700;font-size:calc(16*var(--u));letter-spacing:.06em}
+.cue svg{display:block;margin:10px auto 0;width:calc(28*var(--u));height:calc(14*var(--u));animation:nudge 2.2s infinite}
+@keyframes nudge{0%,100%{transform:none}50%{transform:translateY(5px)}}
+.pay{position:absolute;left:0;right:0;bottom:calc(64*var(--u));display:flex;flex-direction:column;align-items:center;gap:calc(26*var(--u));pointer-events:none}
+.pay h2{font-size:calc(52*var(--u));line-height:1;letter-spacing:-.005em}
+.pay .row{display:flex;gap:calc(12*var(--u));flex-wrap:wrap;justify-content:center}
+.pay>*{opacity:0;transform:translateY(calc(18*var(--u)));transition:opacity .45s,transform .7s cubic-bezier(.22,1,.36,1)}
+.pay.on{pointer-events:auto}.pay.on>*{opacity:1;transform:none}.pay.on .row{transition-delay:.08s}
+@media (max-width:767px){.cue{font-size:calc(14*var(--u));bottom:calc(30*var(--u))}.pay{bottom:calc(40*var(--u))}.pay h2{font-size:calc(40*var(--u))}.pay .row{gap:calc(8*var(--u));padding:0 20px}.pay .row .btn{padding:calc(16*var(--u)) calc(20*var(--u))}.pay .row .btn:first-child{flex-basis:100%}}
+</style>
+<section id="heroTrack">
+  <div class="hstage">
+    <canvas id="walk"></canvas>
+    <div id="idleWrap"><video class="idle" muted playsinline preload="auto"></video><video class="idle" muted playsinline preload="auto"></video></div>
+    <div class="grad" id="grad"></div>
+    <div class="cue W" id="cue"><span class="rise" style="animation-delay:.24s;display:block">Scroll to step inside</span><svg class="rise" style="animation-delay:.45s" viewBox="0 0 28 14" fill="none" stroke="#F1EEE8" stroke-width="2"><path d="M2 2l12 10L26 2"/></svg></div>
+    <div class="pay" id="pay">
+      <h2 class="I">Your chair is ready.</h2>
+      <div class="row"><a class="btn brass" href="#prices" data-go="prices">Book now</a><a class="btn ghost" href="#prices" data-go="prices">See prices</a><a class="btn ghost" href="#story" data-go="story">Our story</a></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.sheet{position:relative;z-index:5;background:var(--bone);color:var(--ink);margin-top:-100vh}
+.rv{opacity:0;transform:translateY(calc(28*var(--u)));transition:opacity 1s,transform 1.1s cubic-bezier(.22,1,.36,1)}
+.rv.in{opacity:1;transform:none}
+#story{display:grid;grid-template-columns:calc(560*var(--u)) 1fr;gap:calc(96*var(--u));padding:calc(150*var(--u)) calc(34*var(--u)) 0 calc(66*var(--u))}
+#story .lab{font-size:calc(32*var(--u))}
+#story h3{font-weight:900;font-size:calc(86*var(--u));line-height:.9;letter-spacing:-.01em;margin:calc(40*var(--u)) 0 calc(36*var(--u))}
+#story p{font-size:calc(19*var(--u));line-height:1.5;max-width:calc(500*var(--u));color:var(--body)}
+#story .btn{margin-top:calc(40*var(--u))}
+.card{position:relative;aspect-ratio:1532/1248;overflow:hidden;background-size:cover;background-position:center}
+.card video{position:absolute;top:0;height:100%;width:108.616%;left:-4.308%;object-fit:cover;opacity:0;transition:opacity .2s}
+#services{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(10*var(--u));padding:calc(72*var(--u)) calc(29*var(--u)) 0}
+.svc .fr{aspect-ratio:268/318;overflow:hidden;position:relative}
+.svc .im{position:absolute;left:0;right:0;top:-6%;aspect-ratio:4/5;background-size:200% 200%;transform:scale(1.08)}
+.svc h4{font-weight:900;font-size:calc(22*var(--u));margin-top:calc(24*var(--u))}
+.svc p{font-size:calc(15*var(--u));color:#30343d;margin-top:6px}
+@media (max-width:1023px){#story{grid-template-columns:1fr 1fr;gap:calc(56*var(--u));padding-top:calc(170*var(--u))}#story h3{font-size:calc(74*var(--u))}#services{grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(30*var(--u)) calc(16*var(--u));padding-top:calc(90*var(--u))}.svc h4{font-size:calc(28*var(--u))}.svc p{font-size:calc(18*var(--u))}}
+@media (max-width:767px){#story{grid-template-columns:1fr;padding:calc(110*var(--u)) calc(20*var(--u)) 0}#story .lab{font-size:calc(28*var(--u))}#story h3{font-size:calc(52*var(--u))}#story p{font-size:calc(17*var(--u))}#services{gap:calc(10*var(--u));padding:calc(60*var(--u)) calc(20*var(--u)) 0}.svc h4{font-size:calc(15*var(--u))}.svc p{font-size:calc(13.5*var(--u))}}
+</style>
+<div class="sheet" id="sheet">
+  <section id="story">
+    <div>
+      <div class="lab I rv">Our story</div>
+      <h3 class="W rv">20 years,<br>set in<br>brass.</h3>
+      <p class="rv">Since 2004, Harlow &amp; Sons has been a home for classic barbering — sharp cuts, closer shaves and unwavering attention to detail. Built on craft, community and modern tradition, we keep things simple: great service, properly done.</p>
+      <a class="btn inkb rv" href="#prices" data-go="prices">Book now</a>
+    </div>
+    <div class="card rv" id="storyCard"><video muted playsinline preload="metadata"></video><video muted playsinline preload="metadata"></video></div>
+  </section>
+  <section id="services"></section>
+
+<style>
+#pricesTrack{position:relative}
+#prices{position:sticky;top:0;padding:calc(118*var(--u)) calc(44*var(--u)) 0;min-height:100vh}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:24px}
+.ph h3{font-weight:900;font-size:calc(66*var(--u));white-space:nowrap}
+.calcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:calc(44*var(--u))}
+.col{display:flex;flex-direction:column;align-items:center}
+.calc{width:calc(326*var(--u));background:linear-gradient(#22252c,#121419);border-radius:calc(12*var(--u)) calc(12*var(--u)) calc(7*var(--u)) calc(7*var(--u));padding:calc(12*var(--u));box-shadow:0 18px 40px rgba(20,24,33,.28);position:relative;z-index:2}
+.calc::after{content:"";position:absolute;left:calc(10*var(--u));right:calc(10*var(--u));bottom:0;height:calc(5*var(--u));background:#07080b;border-radius:3px}
+.lcd{height:calc(40*var(--u));background:linear-gradient(#C3C8B6,#AEB4A0);box-shadow:inset 0 2px 4px rgba(0,0,0,.35);border-radius:4px;font-family:"DM Mono";font-size:calc(21*var(--u));color:#20241c;display:flex;align-items:center;justify-content:flex-end;padding:0 10px;margin-bottom:calc(10*var(--u))}
+.keys{display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1.45fr;grid-auto-rows:calc(22*var(--u));gap:calc(5*var(--u));margin-bottom:calc(10*var(--u))}
+.keys span{background:linear-gradient(#F4F0E7,#DDD7CA);box-shadow:0 2px 0 #8d8778;border-radius:3px;font-family:"DM Mono";font-weight:500;font-size:calc(13*var(--u));color:var(--ink);display:grid;place-items:center}
+.keys .tot{grid-column:5;grid-row:1/4;font-family:Archivo;font-weight:600;font-size:calc(11*var(--u))}
+.rc{width:calc(298*var(--u));margin-top:calc(-14*var(--u));background:var(--paper);font-family:"DM Mono";font-size:calc(13.5*var(--u));padding:calc(30*var(--u)) calc(16*var(--u));color:var(--ink);position:relative;z-index:1;
+ -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/calc(12*var(--u)) 51% repeat-x,linear-gradient(#000 0 0) top/100% calc(100% - calc(6*var(--u))) no-repeat;
+ mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/calc(12*var(--u)) 51% repeat-x,linear-gradient(#000 0 0) top/100% calc(100% - calc(6*var(--u))) no-repeat;box-shadow:0 10px 24px rgba(0,0,0,.08)}
+.rc .h{text-align:center;font-weight:500;font-size:calc(15*var(--u));letter-spacing:.12em}
+.rc .s{text-align:center;font-size:calc(11.5*var(--u));letter-spacing:.14em}
+.rc hr{border:0;border-top:1px dashed #8b8676;margin:calc(14*var(--u)) 0}
+.rc .l{display:flex;justify-content:space-between;line-height:1.9}
+.rc .t{font-weight:500}
+.end{height:calc(120*var(--u))}
+.foot{padding:0 calc(44*var(--u)) calc(40*var(--u));font-size:12px;letter-spacing:.14em;color:#8a8577;text-transform:uppercase}
+@media (max-width:1023px){#prices{padding-top:calc(150*var(--u))}.ph h3{font-size:calc(54*var(--u))}.calc,.rc{width:calc(278*var(--u))}.rc{width:calc(250*var(--u))}}
+@media (max-width:767px){#prices{position:relative;padding:calc(90*var(--u)) calc(20*var(--u)) 0}.ph{flex-direction:column;align-items:flex-start}.ph h3{font-size:calc(40*var(--u));white-space:normal}.calcs{grid-template-columns:1fr;gap:calc(40*var(--u))}.calc{width:calc(320*var(--u))}.rc{width:calc(292*var(--u))}}
+</style>
+  <section id="pricesTrack">
+    <div id="prices">
+      <div class="ph"><h3 class="W">See our price list.</h3><a class="btn inkb" href="#">Book now</a></div>
+      <div class="calcs" id="calcs"></div>
+    </div>
+  </section>
+  <div class="end"></div>
+  <div class="foot">Harlow &amp; Sons · Concept website · Designed by BRANTSY Production</div>
+</div>
+
+<script src="../shared/film.js"></script>
+<script>
+{
+const {clamp,lin,proxy}=BX;
+const R='https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/';
+const PLATE=proxy(R+'hf_20261216_083718_c8524a81-d2b0-4a54-85db-53b3a2b15cec.png',1344);
+const WALK=R+'hf_20261216_084447_3bbaa061-ffaa-47af-b573-8e48391b3571.mp4';
+const IDLE=R+'hf_20261216_084449_c9b2a33a-5a71-44e2-b94c-ac8a12eb23c4.mp4';
+const RAZOR=R+'hf_20261216_071431_af41ba8e-788d-4ad6-a33a-8429b27a69e9.mp4';
+const STILL=proxy(R+'hf_20261216_071326_00ec99b9-b53f-4f94-a50b-c5d0f9f9551e.png',1120);
+const SHEET=proxy(R+'hf_20261216_071314_2a52c290-db5f-4d07-8388-a64048ba0516.png',896);
+const $=id=>document.getElementById(id);
+history.scrollRestoration='manual';scrollTo(0,0);
+const mobile=()=>innerWidth<=767;
+// services
+const SV=[['Slick back','A clean, timeless finish.',0,0],['Buzz cut','A low-maintenance classic.',1,0],['Modern mullet','Texture and shape, with attitude.',0,1],['Curly top','Natural volume, defined and controlled.',1,1]];
+$('services').innerHTML=SV.map(s=>'<div class="svc"><div class="fr"><div class="im" style="background-image:url(\''+SHEET+'\');background-position:'+s[2]*100+'% '+s[3]*100+'%"></div></div><h4 class="W">'+s[0]+'</h4><p>'+s[1]+'</p></div>').join('');
+// receipts (GEL)
+const ITEMS=['Haircut','Skin Fade','Beard Trim','Hot Towel Shave','Haircut + Beard'];
+const PR=[[45,30,20,25,15],[50,35,20,25,15],[55,40,25,30,15]];
+const keys='<span>7</span><span>8</span><span>9</span><span>C</span><span class="tot">TOTAL</span><span>4</span><span>5</span><span>6</span><span>+</span><span>1</span><span>2</span><span>3</span><span>=</span>';
+$('calcs').innerHTML=PR.map((p,i)=>'<div class="col"><div class="calc"><div class="lcd">₾0.00</div><div class="keys">'+keys+'</div></div><div class="rc"><div class="h">HARLOW &amp; SONS</div><div class="s">BARBERSHOP · '+['VAKE','SABURTALO','OLD TOWN'][i]+'</div><hr>'+p.map((v,k)=>'<div class="l"><span>'+ITEMS[k]+'</span><span>₾'+v+'</span></div>').join('')+'<hr><div class="l t"><span>TOTAL</span><span>₾'+p.reduce((a,b)=>a+b,0)+'</span></div></div></div>').join('');
+const rcs=[...document.querySelectorAll('.rc')],lcds=[...document.querySelectorAll('.lcd')];
+// walk film
+const cv=$('walk'),ctx=cv.getContext('2d');
+const plate=new Image();plate.crossOrigin='anonymous';plate.src=PLATE;
+const film=new BrantsyFilm(WALK,{w:innerWidth>1400?1920:1280,h:innerWidth>1400?1080:720,quality:.9});
+let VH=innerHeight,WALKH,HOLD,lastW=innerWidth,lastH=innerHeight;
+function size(){VH=innerHeight;WALKH=1.2*VH;HOLD=.35*VH;$('heroTrack').style.height=(WALKH+HOLD+2*VH)+'px';
+ $('pricesTrack').style.height=mobile()?'auto':(VH+.75*VH)+'px';
+ const d=Math.min(2,devicePixelRatio||1);cv.width=innerWidth*d;cv.height=VH*d;film._last=null;}
+size();addEventListener('resize',()=>{if(innerWidth!==lastW||Math.abs(innerHeight-lastH)>120){lastW=innerWidth;lastH=innerHeight;size();}});
+function drawPlate(fx){if(!plate.complete||!plate.naturalWidth)return;const cw=cv.width,ch=cv.height,sc=Math.max(cw/plate.naturalWidth,ch/plate.naturalHeight),w=plate.naturalWidth*sc,h=plate.naturalHeight*sc;ctx.drawImage(plate,(cw-w)*fx,(ch-h)/2,w,h);}
+// two-player seamless loops
+function looper(vids,src,at){vids.forEach(v=>{v.src=src;});let a=0,running=false;
+ const tick=()=>{if(!running)return;const v=vids[a],o=vids[1-a];if(v.currentTime>=at&&o.paused){o.currentTime=0;o.play().catch(()=>{});o.style.opacity=1;setTimeout(()=>{v.style.opacity=0;v.pause();a=1-a;},200);}requestAnimationFrame(tick);};
+ return{play(){if(running)return;running=true;vids[a].style.opacity=1;vids[a].play().catch(()=>{});tick();},stop(reset){running=false;vids.forEach(v=>v.pause());if(reset){vids.forEach((v,i)=>{v.currentTime=0;v.style.opacity=i===0?1:0;});a=0;}}};}
+const idle=looper([...document.querySelectorAll('#idleWrap video')],IDLE,4.0);
+const razor=looper([...document.querySelectorAll('#storyCard video')],RAZOR,4.0);
+$('storyCard').style.backgroundImage='url("'+STILL+'")';
+new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting?razor.play():razor.stop())).observe($('storyCard'));
+// reveals
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}}),{threshold:.2});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*.08+'s';io.observe(el);});
+// menu + links
+const root=$('root');
+$('burger').onclick=()=>root.classList.toggle('open');
+const go=(id)=>{root.classList.remove('open');let y;
+ if(id==='prices'){const t=$('pricesTrack');y=t.getBoundingClientRect().top+scrollY+(mobile()?0:.75*VH);}else y=$(id).getBoundingClientRect().top+scrollY-(id==='story'?0:60);
+ const y0=scrollY,t0=performance.now(),D=2200;const step=n=>{const k=Math.min(1,(n-t0)/D),e=1-Math.pow(1-k,4);scrollTo(0,y0+(y-y0)*e);if(k<1)requestAnimationFrame(step);};requestAnimationFrame(step);};
+document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();go(a.dataset.go);}));
+let atChair=false,wasWalking=true;
+function frame(){
+ const y=scrollY,p=clamp(y/WALKH);
+ const fx=mobile()?.5-.12*p:.5;
+ if(!film.draw(ctx,p*((film.n||106)-1)/film.fps,fx,.5)&&!film.ready)drawPlate(fx);
+ $('mark').style.opacity=clamp((p-.14)/.10);
+ const cue=$('cue');cue.style.opacity=1-clamp(p/.06);cue.style.visibility=p>.06?'hidden':'visible';
+ const chair=p>=.995&&y<WALKH+HOLD+VH;
+ if(chair&&!atChair){atChair=true;$('idleWrap').classList.add('on');$('grad').classList.add('on');$('pay').classList.add('on');idle.play();}
+ if(!chair&&atChair){atChair=false;$('idleWrap').classList.remove('on');$('grad').classList.remove('on');$('pay').classList.remove('on');idle.stop(p<.995);}
+ // nav light state
+ $('nav').classList.toggle('light',$('sheet').getBoundingClientRect().top<=40);
+ // services rise + parallax
+ document.querySelectorAll('.svc').forEach((c,i)=>{const r=c.getBoundingClientRect(),st=mobile()?(i%2)*.08:i*.07;
+  const q0=clamp((VH-r.top)/(.6*VH)-st),q=1-Math.pow(1-q0,3);c.style.transform='translateY('+((1-q)*160)+'px)';
+  const fr=c.querySelector('.fr'),fh=fr.offsetHeight,k=clamp((VH-r.top)/(VH+fh));c.querySelector('.im').style.translate='0 '+((.5-k)*.1*fh)+'px';});
+ // receipts
+ const top=$('pricesTrack').getBoundingClientRect().top+scrollY,PRINT=.75*VH;
+ rcs.forEach((rc,i)=>{let pr;
+  if(mobile()){pr=clamp((.92*VH-rc.parentElement.getBoundingClientRect().top)/(.55*VH));}
+  else pr=clamp(((y-top)/PRINT-[0,.04,.12][i])/.88);
+  rc.style.clipPath='inset(0 0 '+((1-pr)*100)+'% 0)';rc.style.transform='translateY('+(-8*(1-pr))+'px)';
+  const lines=[...rc.querySelectorAll('.l')],h=rc.offsetHeight;let sum=0;
+  lines.forEach((l,k)=>{if((l.offsetTop+l.offsetHeight)/h<=pr+.001&&k<5)sum+=PR[i][k];});
+  if(pr>=.999)sum=PR[i].reduce((a,b)=>a+b,0);
+  lcds[i].textContent='₾'+sum.toFixed(2);});
+ requestAnimationFrame(frame);}
+document.fonts&&document.fonts.ready.then(size);
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
