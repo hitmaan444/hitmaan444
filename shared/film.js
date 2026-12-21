@@ -53,6 +53,7 @@
       this.w = opts.w || 1280; this.h = opts.h || 720;
       this.frames = []; this.n = 0; this.fps = 25; this.ready = false; this.done = false;
       this.bm = new Map(); this.pending = new Set(); this.LRU = opts.lru || 36;
+      this.MAXP = opts.maxPending || 4; this.warm = Math.min(opts.warm || 0, this.LRU - 4); this.vel = 0;
       this.cur = 0; this.dir = 1; this.onFirst = opts.onFirst; this.onProgress = opts.onProgress;
       this.supported = typeof VideoDecoder !== 'undefined' && typeof OffscreenCanvas !== 'undefined';
       if (!this.supported) return;
@@ -63,6 +64,8 @@
         if (d.done) { this.done = true; return; }
         if (d.error) { console.warn('film', d.error); return; }
         this.frames[d.i] = d.blob;
+        // pre-decode the opening frames while the film loads, so the first scroll never waits
+        if (d.i < this.warm) this.want(d.i, true);
         if (!this.ready) { this.ready = true; this.onFirst && this.onFirst(); }
         this.onProgress && this.onProgress(this.frames.filter(Boolean).length / (this.n || 1));
       };
@@ -76,8 +79,9 @@
       }
       return -1;
     }
-    want(i) {
+    want(i, force) {
       if (i < 0 || this.bm.has(i) || this.pending.has(i) || !this.frames[i]) return;
+      if (!force && this.pending.size >= this.MAXP) return; // nearest frames are asked first, the rest wait a tick
       this.pending.add(i);
       createImageBitmap(this.frames[i]).then((b) => {
         this.pending.delete(i); this.bm.set(i, b);
@@ -94,17 +98,23 @@
       const max = (this.n || this.frames.length) - 1;
       const x = Math.min(max, Math.max(0, t * this.fps));
       const i0 = Math.floor(x), a = x - i0;
-      this.dir = i0 >= this.cur ? 1 : -1; this.cur = i0;
-      for (let k = -2; k <= 6; k++) this.want(i0 + k * this.dir);
+      if (i0 !== this.cur) this.dir = i0 > this.cur ? 1 : -1;
+      // look further ahead the faster the film is being scrubbed
+      this.vel = this.vel * 0.8 + Math.abs(i0 - this.cur) * 0.2; this.cur = i0;
+      const ahead = Math.min(this.LRU - 8, Math.max(6, Math.round(6 + this.vel * 6)));
+      this.want(i0); this.want(i0 + 1);
+      for (let k = 1; k <= ahead; k++) this.want(i0 + k * this.dir);
+      for (let k = 1; k <= 3; k++) this.want(i0 - k * this.dir);
       const j0 = this.bm.has(i0) ? i0 : this.nearestBm(i0);
       const j1 = this.bm.has(i0 + 1) ? i0 + 1 : j0;
       if (j0 < 0) return null;
-      return { b0: this.bm.get(j0), b1: this.bm.get(j1), a: j1 === j0 ? 0 : a, key: j0 + ':' + (a * 20 | 0) };
+      const aa = j1 === j0 ? 0 : a;
+      return { b0: this.bm.get(j0), b1: this.bm.get(j1), a: aa, j0, j1, key: j0 + ':' + j1 + ':' + Math.round(aa * 32) };
     }
     nearestBm(i) {
       let best = -1, bd = 1e9;
       for (const k of this.bm.keys()) { const d = Math.abs(k - i); if (d < bd) { bd = d; best = k; } }
-      if (best < 0) this.want(this.nearest(i));
+      if (best < 0) this.want(this.nearest(i), true);
       return best;
     }
     // draw onto a 2D canvas (cover-fit to canvas size); returns true when drawn

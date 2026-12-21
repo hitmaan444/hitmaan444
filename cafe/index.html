@@ -46,15 +46,15 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;border:0;
 
 <style>
 .film{height:500vh;position:relative}
-.fstage{position:sticky;top:0;height:100vh;overflow:hidden;background:var(--linen)}
-#fcv{position:absolute;inset:0;width:100%;height:100%;transform-origin:50% 50%}
+.fstage{position:sticky;top:0;height:100vh;overflow:hidden;background:var(--linen);contain:layout paint}
+#fcv{position:absolute;inset:0;width:100%;height:100%}
 .outline{position:absolute;left:3.1%;top:36.7%;font-weight:500;font-size:calc(236*var(--u));line-height:.75;color:transparent;-webkit-text-stroke:calc(1.3*var(--u)) rgba(139,94,60,.72);transform-origin:30% 50%;opacity:0;pointer-events:none}
-.headline{position:absolute;left:calc(50% + 245*var(--u));top:calc(50% - 176*var(--u));color:var(--head)}
+.headline{will-change:opacity;position:absolute;left:calc(50% + 245*var(--u));top:calc(50% - 176*var(--u));color:var(--head)}
 .headline h1{font-size:calc(95*var(--u));line-height:.885;letter-spacing:-.002em}
 .headline h1 span{display:block}
 .spec{font-weight:500;font-size:calc(30.5*var(--u));letter-spacing:.04em;word-spacing:.28em;margin:calc(31*var(--u)) 0 0 calc(2*var(--u))}
 .tags{position:absolute;inset:0;pointer-events:none}
-.tags span{position:absolute;left:50%;top:50%;font-family:Anton;color:#EEDFCB;background:linear-gradient(90deg,rgba(62,43,31,0),rgba(62,43,31,.96) 3%,rgba(58,40,29,.96) 97%,rgba(58,40,29,0));padding:.1em 1.2em;white-space:nowrap;letter-spacing:.04em;transform-origin:0 50%;opacity:0}
+.tags span{position:absolute;left:50%;top:50%;font-family:Anton;color:#EEDFCB;background:linear-gradient(90deg,rgba(62,43,31,0),rgba(62,43,31,.96) 3%,rgba(58,40,29,.96) 97%,rgba(58,40,29,0));padding:.1em 1.2em;white-space:nowrap;letter-spacing:.04em;transform-origin:0 50%;opacity:0;font-size:22px}
 @media (max-width:819px),(orientation:portrait) and (max-width:1024px){.headline{left:6%;top:max(112px,13vh)}.headline h1{font-size:calc(118*var(--u))}.spec{font-size:max(12px,calc(34*var(--u)))}.outline{left:4%;top:24%;font-size:calc(250*var(--u))}}
 </style>
 <section class="film" id="film">
@@ -107,30 +107,44 @@ const STILL=proxy(R+'hf_20261219_061538_39776c38-ded0-41e8-b47f-e588d8ae75c7.png
 const $=id=>document.getElementById(id);
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const sm=x=>smooth(clamp(x));
-// keyed WebGL renderer
-const cv=$('fcv'),gl=cv.getContext('webgl',{alpha:true,premultipliedAlpha:true,preserveDrawingBuffer:true,antialias:false});
-const vs='attribute vec2 p;varying vec2 v;uniform vec4 r;void main(){v=p;gl_Position=vec4((r.x+p.x*r.z)*2.-1.,1.-(r.y+p.y*r.w)*2.,0,1);}';
-const fs='precision mediump float;varying vec2 v;uniform sampler2D tex;void main(){vec3 c=texture2D(tex,v).rgb;float m=max(c.r,c.b);float a=1.-smoothstep(.06,.32,c.g-m);c.g=min(c.g,min(m*.96,(c.r+c.b)*.5+.05));gl_FragColor=vec4(c*a,a);}';
-function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o;}
+// keyed WebGL renderer: blends the two neighbour frames, keys out the green, lays it over the linen
+// and applies the dive zoom / brightness / saturation on the GPU (no CSS filter on a full-screen canvas)
+const cv=$('fcv'),gl=cv.getContext('webgl',{alpha:false,antialias:false,depth:false,stencil:false,powerPreference:'high-performance'});
+const vs='attribute vec2 p;varying vec2 v;uniform vec4 r;uniform float z;void main(){v=p;gl_Position=vec4(vec2((r.x+p.x*r.z)*2.-1.,1.-(r.y+p.y*r.w)*2.)*z,0,1);}';
+const fs='precision mediump float;varying vec2 v;uniform sampler2D t0,t1;uniform float ma,br,sa;uniform vec3 bg;'+
+ 'void main(){vec3 c=mix(texture2D(t0,v).rgb,texture2D(t1,v).rgb,ma);float m=max(c.r,c.b);float a=1.-smoothstep(.06,.32,c.g-m);'+
+ 'c.g=min(c.g,min(m*.96,(c.r+c.b)*.5+.05));vec3 o=(bg*(1.-a)+c*a)*br;float l=dot(o,vec3(.2126,.7152,.0722));'+
+ 'gl_FragColor=vec4(clamp(mix(vec3(l),o,sa),0.,1.),1);}';
+function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.warn(gl.getShaderInfoLog(o));return o;}
 const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
 const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([0,0,1,0,0,1,1,1]),gl.STATIC_DRAW);
 const pl=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(pl);gl.vertexAttribPointer(pl,2,gl.FLOAT,false,0,0);
-const ur=gl.getUniformLocation(pr,'r');
-const tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);
-[gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER].forEach(k=>gl.texParameteri(gl.TEXTURE_2D,k,gl.LINEAR));
-gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
-gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
-const mix2=document.createElement('canvas');mix2.width=1280;mix2.height=720;const mx=mix2.getContext('2d');
-function size(){const d=Math.min(2,devicePixelRatio||1);cv.width=innerWidth*d;cv.height=innerHeight*d;gl.viewport(0,0,cv.width,cv.height);lastKey=null;}
-let lastKey=null;size();addEventListener('resize',size);
-function render(src,ft){
+const U={};['r','z','ma','br','sa','bg','t0','t1'].forEach(k=>U[k]=gl.getUniformLocation(pr,k));
+gl.uniform1i(U.t0,0);gl.uniform1i(U.t1,1);gl.uniform3f(U.bg,.949,.925,.894);
+function newTex(){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);
+ [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER].forEach(k=>gl.texParameteri(gl.TEXTURE_2D,k,gl.LINEAR));
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);return t;}
+// each film frame goes to the GPU once and is reused while it stays near the playhead
+const TX=new Map(),TXMAX=10;
+function texFor(id,src){let e=TX.get(id);if(e&&e.src===src){TX.delete(id);TX.set(id,e);return e.t;}
+ const t=e?e.t:(TX.size>=TXMAX?(()=>{const k=TX.keys().next().value,o=TX.get(k);TX.delete(k);return o.t;})():newTex());
+ gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src);TX.set(id,{t,src});return t;}
+// the film is 1280x720, so a retina-sized backbuffer only costs GPU time without adding detail
+function size(){const d=Math.min(1.5,devicePixelRatio||1),k=Math.min(d,2560/innerWidth);cv.width=Math.round(innerWidth*k);cv.height=Math.round(innerHeight*k);gl.viewport(0,0,cv.width,cv.height);gl.clearColor(.949,.925,.894,1);gl.clear(gl.COLOR_BUFFER_BIT);lastKey=null;}
+let lastKey=null;
+function render(s0,s1,ma,id0,id1,ft,dv){
  const W=cv.width,H=cv.height,sw=1280,shh=720,sc=Math.max(W/sw,H/shh),dw=sw*sc,dh=shh*sc;
  let fx=.5;if(innerWidth<innerHeight*.9){fx=mix(.345,.5,sm((ft-1.1)/1.0));}
  const por=innerWidth<innerHeight*.9,cx=Math.min(0,Math.max(W-dw,W/2-fx*dw)),cy=por?Math.min(0,Math.max(H-dh,H/2-.62*dh)):(H-dh)/2;
- gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src);
- gl.uniform4f(ur,cx/W,cy/H,dw/W,dh/H);
- gl.clearColor(.949,.925,.894,1);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);}
-const film=new BrantsyFilm(FILM,{w:1280,h:720,quality:.9});
+ gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texFor(id0,s0));
+ gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,s1===s0?texFor(id0,s0):texFor(id1,s1));
+ gl.uniform1f(U.ma,s1===s0?0:ma);
+ gl.uniform4f(U.r,cx/W,cy/H,dw/W,dh/H);gl.uniform1f(U.z,1+.22*dv);gl.uniform1f(U.br,1-.38*dv);gl.uniform1f(U.sa,1+.25*dv);
+ gl.drawArrays(gl.TRIANGLE_STRIP,0,4);}
+size();addEventListener('resize',()=>{size();measure();});
+const DESK=matchMedia('(pointer:fine)').matches&&innerWidth>=1024;
+// keep the whole opening of the film decoded and ready before the first scroll
+const film=new BrantsyFilm(FILM,{w:1280,h:720,quality:.9,lru:DESK?72:36,warm:DESK?64:30,maxPending:DESK?6:3});
 const still=new Image();still.crossOrigin='anonymous';still.src=STILL;
 // intro: play film 0 -> .84 in real time once frames are there
 let introT=RM?.84:0,introStart=null;
@@ -151,27 +165,51 @@ addEventListener('keydown',e=>{const r=$('bags').getBoundingClientRect();if(r.to
 let sx0=null;$('ring').addEventListener('pointerdown',e=>sx0=e.clientX);addEventListener('pointerup',e=>{if(sx0==null)return;const dx=e.clientX-sx0;sx0=null;if(Math.abs(dx)>60){act=(act+(dx<0?1:5))%6;layoutBags();}});
 new IntersectionObserver(e=>{if(e[0].isIntersecting)$('bags').classList.add('warm');},{threshold:.6}).observe($('bags'));
 const KN=[[3.94,.84],[4.50,1.10],[5.30,2.10],[5.60,2.55],[5.80,2.95],[6.05,3.25],[6.94,5.16]];
+// write a style only when its value really changes
+function put(el,k,v){const c=el._c||(el._c={});if(c[k]!==v){c[k]=v;el.style[k]=v;}}
+// page geometry is read once (and on resize), never inside the animation loop
+let filmTop=0,VH=innerHeight,tagH=0;
+function measure(){filmTop=$('film').offsetTop;VH=innerHeight;tagH=tagEls[0].offsetHeight;}
+measure();document.fonts&&document.fonts.ready.then(measure);
+// smooth wheel: turns mouse-wheel notches and trackpad flicks into one gliding scroll (Lenis-style)
+const SS={on:!RM&&matchMedia('(pointer:fine)').matches,y:scrollY,to:scrollY,run:false,last:0};
+function ssMax(){return document.documentElement.scrollHeight-innerHeight;}
+if(SS.on){
+ addEventListener('wheel',e=>{if(e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+  const d=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?innerHeight:1);e.preventDefault();
+  if(!SS.run){SS.y=SS.to=scrollY;SS.run=true;SS.last=0;}SS.to=clamp(SS.to+d,0,ssMax());},{passive:false});
+ const stop=()=>{SS.run=false;};addEventListener('keydown',stop);addEventListener('pointerdown',stop);addEventListener('touchstart',stop,{passive:true});
+}
+function ssTick(n){if(!SS.run)return;const dt=SS.last?Math.min(64,n-SS.last):16.7;SS.last=n;
+ SS.y+=(SS.to-SS.y)*(1-Math.exp(-dt/110));if(Math.abs(SS.to-SS.y)<.4){SS.y=SS.to;SS.run=false;}scrollTo(0,SS.y);}
+let tagsOn=true;
 function frame(n){
- const vh=innerHeight,sc=-$('film').getBoundingClientRect().top,p=clamp(sc/(3*vh)),t=3.94+3.0*p;
+ ssTick(n);
+ const vh=VH,sc=scrollY-filmTop,p=clamp(sc/(3*vh)),t=3.94+3.0*p;
  if(!RM&&film.ready&&introStart==null&&film.frames[21])introStart=n;
  if(introStart!=null&&introT<.84)introT=Math.min(.84,(n-introStart)/1000);
  const ft=p>0?knots(KN,t):introT;
  // dive past the film
- const q=clamp((sc-3*vh)/vh),dv=smooth(clamp(q/.3));
- cv.style.transform='scale('+(1+.22*dv)+')';cv.style.filter='brightness('+(1-.38*dv)+') saturate('+(1+.25*dv)+')';
- const f=film.get(ft),key=f?f.key:'still';
- if(key!==lastKey){if(f){mx.globalAlpha=1;mx.drawImage(f.b0,0,0,1280,720);if(f.a>.02){mx.globalAlpha=f.a;mx.drawImage(f.b1,0,0,1280,720);}render(mix2,ft);lastKey=key;}
-  else if(still.complete&&still.naturalWidth){render(still,0);lastKey=key;}}
+ const q=clamp((sc-3*vh)/vh),dv=+smooth(clamp(q/.3)).toFixed(3);
+ if(sc<4.2*vh){
+  const f=film.get(ft),key=(f?f.key:'still')+'|'+dv;
+  if(key!==lastKey){
+   if(f){render(f.b0,f.b1,f.a,f.j0,f.j1,ft,dv);lastKey=key;}
+   else if(still.complete&&still.naturalWidth){render(still,still,0,'s','s',0,dv);lastKey=key;}}
+ }
  // copy
- const ho=1-sm((t-4.55)/.35);$('headline').style.opacity=p>0?ho:1;
- $('outline').style.opacity=sm((t-4.57)/.33)*(1-sm((t-5.80)/.2));$('outline').style.transform='scale('+(1+.07*clamp((t-4.57)/.81))+')';
- $('nav').style.opacity=q>=.995?1:1-sm((t-5.85)/.3);
- // tags
- const tv=t>6.30&&t<7.30,to=sm((t-6.30)/.12)*(1-sm((t-6.94)/.31)),spin=(t-6.6)*.35,Z=t<6.62?mix(2600,1150,1-Math.pow(1-clamp((t-6.32)/.3),3)):t<6.94?mix(1150,700,clamp((t-6.62)/.32)):mix(700,380,clamp((t-6.94)/.36));
- const k=900/Z*Math.min(innerWidth/1440,innerHeight/800)*1.4;
- tagEls.forEach((el,i)=>{const [txt,a,rf,rn]=TAGS[i],al=a*Math.PI/180+spin,r=(rf+rn)/2*k;let deg=-al*57.3;let flip=Math.cos(al)<0;
-  el.style.opacity=tv?to:0;el.style.fontSize=Math.max(11,22*k*.8)+'px';
-  el.style.transform='rotate('+deg+'deg) translateX('+r+'px)'+(flip?' rotate(180deg)':'')+' translateY(-50%)';});
+ const ho=1-sm((t-4.55)/.35);put($('headline'),'opacity',(p>0?ho:1).toFixed(3));
+ put($('outline'),'opacity',(sm((t-4.57)/.33)*(1-sm((t-5.80)/.2))).toFixed(3));put($('outline'),'transform','scale('+(1+.07*clamp((t-4.57)/.81)).toFixed(4)+')');
+ put($('nav'),'opacity',(q>=.995?1:1-sm((t-5.85)/.3)).toFixed(3));
+ // tags: fixed font size, sized with a transform so the text is never re-laid out while scrolling
+ const tv=t>6.30&&t<7.30;
+ if(tv){const to=sm((t-6.30)/.12)*(1-sm((t-6.94)/.31)),spin=(t-6.6)*.35,Z=t<6.62?mix(2600,1150,1-Math.pow(1-clamp((t-6.32)/.3),3)):t<6.94?mix(1150,700,clamp((t-6.62)/.32)):mix(700,380,clamp((t-6.94)/.36));
+  const k=900/Z*Math.min(innerWidth/1440,innerHeight/800)*1.4,s=Math.max(11,22*k*.8)/22,dy=(s-1)*tagH/2;
+  tagEls.forEach((el,i)=>{const [txt,a,rf,rn]=TAGS[i],al=a*Math.PI/180+spin,r=(rf+rn)/2*k;const deg=-al*57.3;const flip=Math.cos(al)<0;
+   put(el,'opacity',to.toFixed(3));
+   put(el,'transform','translateY('+dy.toFixed(2)+'px) rotate('+deg.toFixed(2)+'deg) translateX('+r.toFixed(1)+'px)'+(flip?' rotate(180deg)':'')+' scale('+s.toFixed(4)+') translateY(-50%)');});
+  tagsOn=true;}
+ else if(tagsOn){tagEls.forEach(el=>put(el,'opacity','0'));tagsOn=false;}
  requestAnimationFrame(frame);}
 requestAnimationFrame(frame);
 }
