@@ -183,20 +183,27 @@ measure();document.fonts&&document.fonts.ready.then(measure);
 const SS={on:!RM&&matchMedia('(pointer:fine)').matches,y:scrollY,to:scrollY,run:false,last:0};
 function ssMax(){return document.documentElement.scrollHeight-innerHeight;}
 if(SS.on){
- addEventListener('wheel',e=>{if(e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+ // a Mac trackpad already scrolls with smooth momentum, so it is left native (no added delay);
+ // only notched mouse wheels are smoothed
+ const isPad=e=>e.deltaMode===0&&(e.wheelDeltaY?Math.abs(e.wheelDeltaY)===Math.abs(e.deltaY)*3:Math.abs(e.deltaY)<50&&e.deltaY%1!==0);
+ addEventListener('wheel',e=>{if(e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;if(isPad(e)){SS.run=false;return;}
   const d=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?innerHeight:1);e.preventDefault();
   if(!SS.run){SS.y=SS.to=scrollY;SS.run=true;SS.last=0;}SS.to=clamp(SS.to+d,0,ssMax());},{passive:false});
  const stop=()=>{SS.run=false;};addEventListener('keydown',stop);addEventListener('pointerdown',stop);addEventListener('touchstart',stop,{passive:true});
 }
 function ssTick(n){if(!SS.run)return;const dt=SS.last?Math.min(64,n-SS.last):16.7;SS.last=n;
- SS.y+=(SS.to-SS.y)*(1-Math.exp(-dt/110));if(Math.abs(SS.to-SS.y)<.4){SS.y=SS.to;SS.run=false;}scrollTo(0,SS.y);}
+ SS.y+=(SS.to-SS.y)*(1-Math.exp(-dt/80));if(Math.abs(SS.to-SS.y)<.4){SS.y=SS.to;SS.run=false;}scrollTo(0,SS.y);}
 let tagsOn=true,navSolid=false;
+let ftS=null,lastN=0;
 function frame(n){
+ const fdt=lastN?Math.min(64,n-lastN):16.7;lastN=n;
  ssTick(n);
  const vh=VH,sc=scrollY-filmTop,p=clamp(sc/(3*vh)),t=3.94+3.0*p;
  if(!RM&&film.ready&&introStart==null&&film.frames[21])introStart=n;
  if(introStart!=null&&introT<.84)introT=Math.min(.84,(n-introStart)/1000);
- const ft=p>0?knots(KN,t):introT;
+ const ftT=p>0?knots(KN,t):introT;
+ // the film playhead eases toward the scroll position (about 50 ms), so it glides between frames
+ ftS=ftS==null?ftT:ftS+(ftT-ftS)*(1-Math.exp(-fdt/50));if(Math.abs(ftT-ftS)<.002)ftS=ftT;const ft=ftS;
  // dive past the film
  const q=clamp((sc-3*vh)/vh),dv=+smooth(clamp(q/.3)).toFixed(3);
  if(sc<4.2*vh){
