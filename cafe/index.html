@@ -109,18 +109,23 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const sm=x=>smooth(clamp(x));
 // keyed WebGL renderer: blends the two neighbour frames, keys out the green, lays it over the linen
 // and applies the dive zoom / brightness / saturation on the GPU (no CSS filter on a full-screen canvas)
-const cv=$('fcv'),gl=cv.getContext('webgl',{alpha:false,antialias:false,depth:false,stencil:false,powerPreference:'high-performance'});
+const cv=$('fcv'),gl=cv.getContext('webgl',{alpha:false,antialias:false,depth:false,stencil:false,powerPreference:'high-performance'})||cv.getContext('experimental-webgl');
+// without WebGL the page still scrolls and animates its text; the film just isn't drawn
+const GL=!!gl;
 const vs='attribute vec2 p;varying vec2 v;uniform vec4 r;uniform float z;void main(){v=p;gl_Position=vec4(vec2((r.x+p.x*r.z)*2.-1.,1.-(r.y+p.y*r.w)*2.)*z,0,1);}';
 const fs='precision mediump float;varying vec2 v;uniform sampler2D t0,t1;uniform float ma,br,sa;uniform vec3 bg;'+
  'void main(){vec3 c=mix(texture2D(t0,v).rgb,texture2D(t1,v).rgb,ma);float m=max(c.r,c.b);float a=1.-smoothstep(.06,.32,c.g-m);'+
  'c.g=min(c.g,min(m*.96,(c.r+c.b)*.5+.05));vec3 o=(bg*(1.-a)+c*a)*br;float l=dot(o,vec3(.2126,.7152,.0722));'+
  'gl_FragColor=vec4(clamp(mix(vec3(l),o,sa),0.,1.),1);}';
+let U={};
+if(GL){
 function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.warn(gl.getShaderInfoLog(o));return o;}
 const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
 const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([0,0,1,0,0,1,1,1]),gl.STATIC_DRAW);
 const pl=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(pl);gl.vertexAttribPointer(pl,2,gl.FLOAT,false,0,0);
-const U={};['r','z','ma','br','sa','bg','t0','t1'].forEach(k=>U[k]=gl.getUniformLocation(pr,k));
+U={};['r','z','ma','br','sa','bg','t0','t1'].forEach(k=>U[k]=gl.getUniformLocation(pr,k));
 gl.uniform1i(U.t0,0);gl.uniform1i(U.t1,1);gl.uniform3f(U.bg,.949,.925,.894);
+}
 function newTex(){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);
  [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER].forEach(k=>gl.texParameteri(gl.TEXTURE_2D,k,gl.LINEAR));
  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);return t;}
@@ -130,9 +135,10 @@ function texFor(id,src){let e=TX.get(id);if(e&&e.src===src){TX.delete(id);TX.set
  const t=e?e.t:(TX.size>=TXMAX?(()=>{const k=TX.keys().next().value,o=TX.get(k);TX.delete(k);return o.t;})():newTex());
  gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src);TX.set(id,{t,src});return t;}
 // the film is 1280x720, so a retina-sized backbuffer only costs GPU time without adding detail
-function size(){const d=Math.min(1.5,devicePixelRatio||1),k=Math.min(d,2560/innerWidth);cv.width=Math.round(innerWidth*k);cv.height=Math.round(innerHeight*k);gl.viewport(0,0,cv.width,cv.height);gl.clearColor(.949,.925,.894,1);gl.clear(gl.COLOR_BUFFER_BIT);lastKey=null;}
+function size(){if(!GL)return;const d=Math.min(1.5,devicePixelRatio||1),k=Math.min(d,2560/innerWidth);cv.width=Math.round(innerWidth*k);cv.height=Math.round(innerHeight*k);gl.viewport(0,0,cv.width,cv.height);gl.clearColor(.949,.925,.894,1);gl.clear(gl.COLOR_BUFFER_BIT);lastKey=null;}
 let lastKey=null;
 function render(s0,s1,ma,id0,id1,ft,dv){
+ if(!GL)return;
  const W=cv.width,H=cv.height,sw=1280,shh=720,sc=Math.max(W/sw,H/shh),dw=sw*sc,dh=shh*sc;
  let fx=.5;if(innerWidth<innerHeight*.9){fx=mix(.345,.5,sm((ft-1.1)/1.0));}
  const por=innerWidth<innerHeight*.9,cx=Math.min(0,Math.max(W-dw,W/2-fx*dw)),cy=por?Math.min(0,Math.max(H-dh,H/2-.62*dh)):(H-dh)/2;
